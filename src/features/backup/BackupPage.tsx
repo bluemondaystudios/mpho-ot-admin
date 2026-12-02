@@ -59,7 +59,7 @@ export function BackupPage() {
         <p className={`alert ${clinical ? 'alert-info' : 'alert-warn'}`}>
           {clinical
             ? 'You are a clinician, so this backup also includes the clinical summaries and every signed note. Making it is recorded in the access log.'
-            : 'Clinical notes are left out: only a doctor or nurse who is an admin can back them up. Ask the doctor to make the full backup.'}
+            : 'Clinical notes are left out: only a clinician who is an admin can back them up. Ask the therapist to make the full backup.'}
         </p>
         <label className="check">
           <input type="checkbox" checked={documents} onChange={(e) => setDocuments(e.target.checked)} />

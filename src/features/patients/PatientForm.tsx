@@ -156,7 +156,7 @@ export function PatientForm({ patient, prefill, onSaved }: { patient?: Patient; 
       </fieldset>
 
       <fieldset className="fieldset card">
-        <legend>Next of kin</legend>
+        <legend>Parent / guardian or next of kin</legend>
         <Field id="p-nok" label="Name" optional>
           <input id="p-nok" className="input" autoComplete="off" {...register('next_of_kin_name')} />
         </Field>
@@ -172,7 +172,7 @@ export function PatientForm({ patient, prefill, onSaved }: { patient?: Patient; 
 
       <fieldset className="fieldset card">
         <legend>Referral</legend>
-        <Field id="p-referrer" label="Referred by" optional hint="The doctor or practitioner who sent them">
+        <Field id="p-referrer" label="Referred by" optional hint="The doctor, teacher or practitioner who sent them">
           <ReferrerPicker id="p-referrer" value={watch('referrer_id')} onChange={(v) => setValue('referrer_id', v, { shouldDirty: true })} />
         </Field>
       </fieldset>

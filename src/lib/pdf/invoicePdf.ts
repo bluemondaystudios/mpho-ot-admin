@@ -21,8 +21,8 @@ export interface InvoicePdfInput {
 
 type RGB = [number, number, number];
 const INK: RGB = [26, 34, 56];
-const NAVY: RGB = [29, 78, 216];   // KN Physio blue
-const GOLD: RGB = [11, 29, 79];    // navy accent
+const NAVY: RGB = [51, 70, 95];    // Mpho Lefophane OT navy
+const GOLD: RGB = [208, 111, 58];  // coral accent
 const GREY: RGB = [95, 101, 119];
 const GREEN: RGB = [47, 122, 58];
 const RED: RGB = [197, 48, 48];
@@ -104,7 +104,7 @@ export function buildInvoicePdf({ invoice, logoDataUrl, compress = true, hideDia
   const title = tax ? 'TAX INVOICE' : 'INVOICE';
 
   const doc = new jsPDF({ unit: 'mm', format: 'a4', compress });
-  doc.setProperties({ title: `${tax ? 'Tax invoice' : 'Invoice'} ${invoice.number}`, author: seller.practice_name, creator: 'KN Physio Administrative' });
+  doc.setProperties({ title: `${tax ? 'Tax invoice' : 'Invoice'} ${invoice.number}`, author: seller.practice_name, creator: 'Mpho Lefophane OT Administrative' });
   const totals = invoiceTotals(invoice);
 
   // ---------- Header ----------

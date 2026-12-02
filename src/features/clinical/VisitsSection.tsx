@@ -12,7 +12,7 @@ import { Sheet } from '../../ui/Sheet';
 import { Field } from '../../ui/Field';
 import { Icon } from '../../ui/Icon';
 
-export const KIND_LABELS: Record<EncounterKind, string> = { in_person: 'At the clinic', home_visit: 'Home visit', virtual: 'Video call', telephonic: 'Phone call' };
+export const KIND_LABELS: Record<EncounterKind, string> = { in_person: 'At the practice', home_visit: 'Home visit', school_visit: 'School visit', work_visit: 'Workplace visit', virtual: 'Video call', telephonic: 'Phone call' };
 
 function VisitForm({ patientId, visit, onDone }: { patientId: string; visit?: Encounter; onDone: () => void }) {
   const me = useStaff();
@@ -70,7 +70,7 @@ export function VisitsSection({ patientId }: { patientId: string }) {
           {visits.slice(0, 5).map((v) => (
             <li key={v.id} className="row-with-action">
               <button type="button" className="list-row" onClick={() => setOpen(v)}>
-                <span className="list-icon"><Icon name={v.kind === 'in_person' ? 'person' : v.kind === 'home_visit' ? 'home' : v.kind === 'virtual' ? 'chat' : 'phone'} /></span>
+                <span className="list-icon"><Icon name={v.kind === 'in_person' ? 'person' : v.kind === 'home_visit' ? 'home' : v.kind === 'school_visit' ? 'building' : v.kind === 'work_visit' ? 'briefcase' : v.kind === 'virtual' ? 'chat' : 'phone'} /></span>
                 <span className="list-main wrap">
                   <strong>{formatDateTime(v.seen_at)}</strong>
                   <span className="muted small">{[KIND_LABELS[v.kind], v.reason, name(v.clinician_id)].filter(Boolean).join(' · ')}</span>

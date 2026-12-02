@@ -8,7 +8,7 @@ const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 
 function createFakeSupabase({ today, as = 'doctor' }) {
   const people = {
-    doctor: { id: '00000000-0000-0000-0000-00000000000d', email: 'doctor@example.com', display_name: 'Kabelo Nyalungu', role: 'clinician', is_admin: true },
+    doctor: { id: '00000000-0000-0000-0000-00000000000d', email: 'doctor@example.com', display_name: 'Mpho Lefophane', role: 'clinician', is_admin: true },
     reception: { id: '00000000-0000-0000-0000-00000000000c', email: 'reception@example.com', display_name: 'Lindiwe Khumalo', role: 'reception', is_admin: false },
   };
   let me = people[as];
@@ -19,11 +19,11 @@ function createFakeSupabase({ today, as = 'doctor' }) {
 
   const db = {
     practice_settings: [{
-      id: 1, practice_name: 'Kabelo Nyalungu Physiotherapy', legal_name: null, practice_no: null, registration_no: null,
-      address: 'Vita Star Medical Centre, K90 Centre, Cnr North Rand & Rondebult Rd, Jansen Park, Boksburg, 1459', phone: '082 310 5343', alt_phone: null,
-      email: 'kabelonyalungu7@gmail.com', bank_name: null, account_name: null, account_no: null, branch_code: null, account_type: null,
-      vat_registered: false, vat_no: null, vat_rate_bp: 1500, file_prefix: 'KN-', invoice_prefix: 'INV-', payment_terms_days: 30,
-      invoice_footer: 'Rehabilitation. Real Recovery.', financial_year_start_month: 3, idle_sign_out_minutes: 15, require_mfa: true, diary_start: '09:00:00', diary_end: '18:00:00', slot_minutes: 60, last_backup_at: null, updated_at: ts,
+      id: 1, practice_name: 'Mpho Lefophane Occupational Therapy', legal_name: null, practice_no: null, registration_no: null,
+      address: 'Intercare, The Tramshed, Cnr Francis Baard & Lilian Ngoyi, Pretoria, 0002', phone: '066 134 2941', alt_phone: null,
+      email: 'mpholefophane@icloud.com', bank_name: null, account_name: null, account_no: null, branch_code: null, account_type: null,
+      vat_registered: false, vat_no: null, vat_rate_bp: 1500, file_prefix: 'ML-', invoice_prefix: 'INV-', payment_terms_days: 30,
+      invoice_footer: 'Care that meets you.', financial_year_start_month: 3, idle_sign_out_minutes: 15, require_mfa: true, diary_start: '09:00:00', diary_end: '18:00:00', slot_minutes: 60, last_backup_at: null, updated_at: ts,
     }],
     schemes: ['Affinity Health', 'Bestmed', 'Bonitas', 'Discovery Health', 'Kaelo', 'Sizwe Hosmed'].map((name) => ({ id: uuid(), name, active: true })),
     patients: [],
@@ -512,7 +512,7 @@ function createFakeSupabase({ today, as = 'doctor' }) {
   }
   let verified = false;
   const user = () => ({ id: me.id, email: me.email, aud: 'authenticated', role: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: ts,
-    factors: [{ id: 'f1', factor_type: 'totp', status: 'verified', friendly_name: 'KN Physio Administrative', created_at: ts, updated_at: ts }] });
+    factors: [{ id: 'f1', factor_type: 'totp', status: 'verified', friendly_name: 'Mpho Lefophane OT Administrative', created_at: ts, updated_at: ts }] });
 
   function handle({ method, url, headers, body, bodyBuffer }) {
     const u = new URL(url);

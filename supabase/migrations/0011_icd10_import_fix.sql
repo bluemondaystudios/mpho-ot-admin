@@ -1,4 +1,4 @@
--- KN Physio Administrative: fix for importing the ICD-10 list on Supabase.
+-- Mpho Lefophane OT Administrative: fix for importing the ICD-10 list on Supabase.
 -- Supabase refuses a DELETE without a WHERE clause ("DELETE requires a WHERE clause", the safeupdate guard),
 -- even inside a function, so replacing the whole list failed on the real project. Same function, with "where true".
 

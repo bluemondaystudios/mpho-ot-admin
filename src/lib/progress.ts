@@ -13,22 +13,23 @@ export interface FunctionScale {
 
 /** Functional outcome scales offered when recording scores. */
 export const FUNCTION_SCALES: FunctionScale[] = [
-  { label: 'ODI', name: 'Oswestry Disability Index', scaleMax: 100, unit: '%', better: 'lower', hint: 'Low back: 0–100%' },
-  { label: 'NDI', name: 'Neck Disability Index', scaleMax: 100, unit: '%', better: 'lower', hint: 'Neck: 0–100%' },
-  { label: 'LEFS', name: 'Lower Extremity Functional Scale', scaleMax: 80, unit: '/80', better: 'higher', hint: 'Legs: 0–80' },
+  { label: 'COPM-P', name: 'COPM performance', scaleMax: 10, unit: '/10', better: 'higher', hint: 'Average performance rating: 1–10' },
+  { label: 'COPM-S', name: 'COPM satisfaction', scaleMax: 10, unit: '/10', better: 'higher', hint: 'Average satisfaction rating: 1–10' },
+  { label: 'Barthel', name: 'Barthel Index', scaleMax: 100, unit: '/100', better: 'higher', hint: 'Daily living: 0–100' },
+  { label: 'Lawton IADL', name: 'Lawton Instrumental Activities of Daily Living', scaleMax: 8, unit: '/8', better: 'higher', hint: 'Household and community tasks: 0–8' },
+  { label: 'MoCA', name: 'Montreal Cognitive Assessment', scaleMax: 30, unit: '/30', better: 'higher', hint: 'Cognition: 0–30' },
   { label: 'QuickDASH', name: 'QuickDASH', scaleMax: 100, unit: '/100', better: 'lower', hint: 'Arm, shoulder, hand: 0–100' },
   { label: 'PSFS', name: 'Patient-Specific Functional Scale', scaleMax: 10, unit: '/10', better: 'higher', hint: 'Average of the activities: 0–10' },
-  { label: 'TUG', name: 'Timed Up and Go', scaleMax: null, unit: 's', better: 'lower', hint: 'Seconds' },
-  { label: '6MWT', name: '6-minute walk test', scaleMax: null, unit: 'm', better: 'higher', hint: 'Metres' },
+  { label: 'TUG', name: 'Timed Up and Go', scaleMax: null, unit: 's', better: 'lower', hint: 'Falls risk: seconds' },
 ];
 
 /** Range-of-motion movements offered in the picker (any other wording may be typed). */
 export const ROM_MOVEMENTS = [
-  'Cervical flexion', 'Cervical extension', 'Cervical rotation', 'Cervical side flexion',
   'Shoulder flexion', 'Shoulder abduction', 'Shoulder external rotation', 'Shoulder internal rotation',
-  'Elbow flexion', 'Elbow extension', 'Wrist flexion', 'Wrist extension',
-  'Lumbar flexion', 'Lumbar extension', 'Hip flexion', 'Hip abduction', 'Hip internal rotation', 'Hip external rotation',
-  'Knee flexion', 'Knee extension', 'Ankle dorsiflexion', 'Ankle plantarflexion', 'Straight leg raise',
+  'Elbow flexion', 'Elbow extension', 'Forearm pronation', 'Forearm supination',
+  'Wrist flexion', 'Wrist extension', 'Wrist radial deviation', 'Wrist ulnar deviation',
+  'Thumb MCP flexion', 'Thumb IP flexion', 'Finger MCP flexion', 'Finger PIP flexion', 'Finger DIP flexion',
+  'Cervical flexion', 'Cervical rotation', 'Hip flexion', 'Knee flexion', 'Knee extension',
 ];
 
 export const PLAN_STATUS_LABELS: Record<TreatmentPlan['status'], string> = {
@@ -52,7 +53,7 @@ export interface Series {
   side: 'left' | 'right' | null;
   title: string;
   unit: string;
-  /** Fixed top of the y axis where the scale has one (pain 10, ODI 100…) */
+  /** Fixed top of the y axis where the scale has one (pain 10, Barthel 100…) */
   scaleMax: number | null;
   better: 'lower' | 'higher' | null;
   points: SeriesPoint[];

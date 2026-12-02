@@ -15,7 +15,7 @@ function useDebounced<T>(value: T, ms: number): T {
 
 /**
  * Pick ICD-10 codes. Once the practice has imported the official ICD-10 MIT (Settings), searches the full list;
- * until then, a starter list of common GP codes, plus any correctly formed code typed in.
+ * until then, a starter list of common OT codes, plus any correctly formed code typed in.
  */
 export function Icd10Picker({ id, value, onChange }: { id: string; value: string[]; onChange: (codes: string[]) => void }) {
   const settings = useSettings();

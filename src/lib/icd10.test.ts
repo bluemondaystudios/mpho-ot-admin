@@ -18,7 +18,8 @@ describe('ICD-10', () => {
     expect(searchCodes('M54.5')[0]?.code).toBe('M54.5');
     expect(searchCodes('m545')[0]?.code).toBe('M54.5');
     expect(searchCodes('back pain').map((c) => c.code)).toContain('M54.5');
-    expect(searchCodes('knee').map((c) => c.code)).toEqual(expect.arrayContaining(['M17.9', 'S83.5']));
+    expect(searchCodes('anxiety').map((c) => c.code)).toEqual(expect.arrayContaining(['F41.1', 'F41.9']));
+    expect(searchCodes('autism').map((c) => c.code)).toContain('F84.0');
     expect(searchCodes('')).toEqual([]);
     expect(codeLabel('G35')).toBe('Multiple sclerosis');
   });

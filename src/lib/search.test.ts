@@ -10,7 +10,7 @@ describe('searchTerms', () => {
     expect(searchTerms('+27 82 000-0001')).toEqual(['0820000001']);
   });
   it('keeps file and ID numbers', () => {
-    expect(searchTerms('KN-00012')).toEqual(['kn-00012']);
+    expect(searchTerms('ML-00012')).toEqual(['ml-00012']);
     expect(searchTerms('800101 5009 087')).toEqual(['8001015009087']);
   });
   it('drops characters that would break the filter', () => {

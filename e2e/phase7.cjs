@@ -70,26 +70,26 @@ async function startVisit(page, reason) {
   await page.getByRole('link', { name: /Exercise library/ }).click();
   await page.getByRole('heading', { name: 'No exercises yet' }).waitFor();
   await page.getByRole('button', { name: 'Add the starter list' }).click();
-  await page.getByText('Glute bridge').waitFor();
+  await page.getByText('Threading beads').waitFor();
   check(fake.db.exercises.length === 27, 'starter list added (27 exercises)');
 
   await page.getByRole('button', { name: 'Exercise', exact: true }).click();
-  await page.getByLabel('Name', { exact: true }).fill('glute BRIDGE');
+  await page.getByLabel('Name', { exact: true }).fill('threading BEADS');
   await page.getByRole('button', { name: 'Add exercise' }).click();
   await page.getByText('There is already an exercise with that name.').waitFor();
   check(true, 'duplicate names are refused');
-  await page.getByLabel('Name', { exact: true }).fill('Single-leg bridge');
-  await page.getByLabel('Body area', { exact: true }).selectOption('hip');
-  await page.getByLabel(/^Instructions for the patient( \(optional\))?$/).fill('As a bridge, but with one foot lifted. Keep your hips level.');
+  await page.getByLabel('Name', { exact: true }).fill('Lacing cards');
+  await page.getByLabel('Area', { exact: true }).selectOption('fine_motor');
+  await page.getByLabel(/^Instructions for the patient( \(optional\))?$/).fill('As threading beads, but with a lacing card. Go in and out of each hole in order.');
   await page.getByLabel(/^Sets( \(optional\))?$/).fill('3');
   await page.getByLabel(/^Reps( \(optional\))?$/).fill('8');
   await page.getByLabel(/^How often( \(optional\))?$/).fill('Every second day');
-  await page.locator('input[type=file]').setInputFiles({ name: 'bridge.png', mimeType: 'image/png', buffer: picture });
+  await page.locator('input[type=file]').setInputFiles({ name: 'lacing.png', mimeType: 'image/png', buffer: picture });
   await page.getByRole('img', { name: 'Exercise picture' }).waitFor();
   await page.screenshot({ path: `${OUT}/p7-phone-01-new-exercise.png` });
   await page.getByRole('button', { name: 'Add exercise' }).click();
-  await page.getByText('Single-leg bridge').waitFor();
-  const slb = fake.db.exercises.find((e) => e.name === 'Single-leg bridge');
+  await page.getByText('Lacing cards').waitFor();
+  const slb = fake.db.exercises.find((e) => e.name === 'Lacing cards');
   check(slb && slb.image_path === `${slb.id}.jpg` && fake.storage.has(`exercise-images/${slb.id}.jpg`), 'picture compressed and uploaded as {id}.jpg');
 
   await page.getByRole('button', { name: /^Walking/ }).click();
@@ -97,11 +97,11 @@ async function startVisit(page, reason) {
   await page.getByRole('button', { name: 'Save changes' }).click();
   await page.getByRole('button', { name: /Show retired exercises \(1\)/ }).waitFor();
   check(fake.db.exercises.find((e) => e.name === 'Walking').active === false, 'an exercise can be retired, not deleted');
-  await page.getByRole('button', { name: 'Knee', exact: true }).click();
-  check((await page.locator('.list-row').count()) === 5, 'filter by body area');
+  await page.getByRole('button', { name: 'Hand & arm', exact: true }).click();
+  check((await page.locator('.list-row').count()) === 4, 'filter by area');
   await page.getByRole('button', { name: 'All', exact: true }).click();
-  await page.getByLabel('Search exercises', { exact: true }).fill('bridge');
-  check((await page.locator('.list-row').count()) === 2, 'search finds both bridges');
+  await page.getByLabel('Search exercises', { exact: true }).fill('beads');
+  check((await page.locator('.list-row').count()) === 2, 'search finds the beads activities');
   await page.getByLabel('Search exercises', { exact: true }).fill('');
   await page.screenshot({ path: `${OUT}/p7-phone-02-library.png`, fullPage: true });
 
@@ -122,8 +122,8 @@ async function startVisit(page, reason) {
     if (pickName) await page.locator('.picker-list').getByRole('button', { name: new RegExp('^' + pickName) }).click();
     else await page.getByRole('button', { name: /as a one-off exercise/ }).click();
   };
-  await add('glute', 'Glute bridge');
-  await add('single', 'Single-leg bridge');
+  await add('tong', 'Tong transfer');
+  await add('lacing', 'Lacing cards');
   await add('Stair practice');
   check((await page.locator('.programme-item').count()) === 3, 'three exercises added (two from the library, one one-off)');
   await page.getByLabel(/^Sets( \(optional\))?$/).nth(2).fill('2');
@@ -136,7 +136,7 @@ async function startVisit(page, reason) {
   await page.getByRole('button', { name: 'Save programme' }).click();
   await page.getByRole('heading', { level: 3, name: 'Home exercises' }).waitFor();
   const items = fake.db.home_programme_items.slice().sort((a, b) => a.position - b.position);
-  check(items.map((i) => i.name).join(',') === 'Glute bridge,Stair practice,Single-leg bridge', 'order kept as arranged');
+  check(items.map((i) => i.name).join(',') === 'Tong transfer,Stair practice,Lacing cards', 'order kept as arranged');
   check(items[0].notes === 'Squeeze at the top' && items[1].sets === 2 && items[1].reps === 10 && items[2].image_path === `${slb.id}.jpg`, 'doses, notes and the picture are copied onto the programme');
 
   // PDF download
@@ -158,7 +158,7 @@ async function startVisit(page, reason) {
 
   // Edit, then stop
   await page.locator('.plan').getByRole('link', { name: 'Edit' }).click();
-  await page.getByRole('button', { name: 'Remove Single-leg bridge' }).click();
+  await page.getByRole('button', { name: 'Remove Lacing cards' }).click();
   await page.getByRole('button', { name: 'Save programme' }).click();
   await page.getByText('2 exercises', { exact: false }).waitFor();
   check(fake.db.home_programme_items.length === 2, 'edited: one exercise removed');
@@ -175,19 +175,19 @@ async function startVisit(page, reason) {
   const dsk = await open(browser, 'doctor', { width: 1366, height: 768 });
   await dsk.page.goto(BASE + '#/exercises');
   await dsk.page.getByRole('button', { name: 'Add the starter list' }).click();
-  await dsk.page.getByText('Glute bridge').waitFor();
+  await dsk.page.getByText('Threading beads').waitFor();
   await dsk.page.screenshot({ path: `${OUT}/p7-desktop-01-library.png` });
   const pid2 = await newPatient(dsk.page, 'Naledi', 'Sithole', '072 000 0002');
   await dsk.page.goto(BASE + `#/patients/${pid2}/programmes/new`);
-  for (const n of ['Pelvic tilts', 'Bird dog', 'Knee to chest stretch']) {
+  for (const n of ['Threading beads', 'Animal walks', 'Box breathing']) {
     await dsk.page.getByRole('button', { name: 'Add exercise' }).click();
     await dsk.page.getByLabel('Search the library', { exact: true }).fill(n);
     await dsk.page.locator('.picker-list').getByRole('button', { name: new RegExp('^' + n) }).click();
   }
-  await dsk.page.getByLabel('Title', { exact: true }).fill('Low back: phase 1');
+  await dsk.page.getByLabel('Title', { exact: true }).fill('Fine motor: term 1');
   await dsk.page.screenshot({ path: `${OUT}/p7-desktop-02-programme-editor.png`, fullPage: true });
   await dsk.page.getByRole('button', { name: 'Save programme' }).click();
-  await dsk.page.getByRole('heading', { name: 'Low back: phase 1' }).waitFor();
+  await dsk.page.getByRole('heading', { name: 'Fine motor: term 1' }).waitFor();
   await dsk.page.locator('.plan').first().scrollIntoViewIfNeeded();
   await dsk.page.screenshot({ path: `${OUT}/p7-desktop-03-record.png` });
   const dside = await dsk.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);

@@ -10,7 +10,7 @@ describe('greeting', () => {
   });
   it('keeps a title with the surname', () => {
     expect(greetingName('Dr A.H. Smith')).toBe('Dr Smith');
-    expect(greetingName('Kabelo Nyalungu')).toBe('Kabelo');
+    expect(greetingName('Mpho Lefophane')).toBe('Mpho');
     expect(greetingName('Sr Nomsa Dube')).toBe('Sr Dube');
     expect(greetingName('Thandi Mokoena')).toBe('Thandi');
     expect(greetingName('Dr')).toBe('Dr');

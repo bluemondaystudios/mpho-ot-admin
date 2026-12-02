@@ -16,7 +16,7 @@ function AppointmentCard({ a, onOpen }: { a: Appointment; onOpen: () => void }) 
     <button type="button" className={`appt appt-${a.status}`} onClick={onOpen}>
       <span className="appt-main">
         <strong>{timeOf(a.starts_at)} · {whoLabel(a)}</strong>
-        <span className="muted small">{[`${a.duration_minutes} min`, a.kind === 'virtual' ? 'Video' : a.kind === 'telephonic' ? 'Phone' : a.kind === 'home_visit' ? 'Home visit' : null, a.reason].filter(Boolean).join(' · ')}</span>
+        <span className="muted small">{[`${a.duration_minutes} min`, a.kind === 'virtual' ? 'Video' : a.kind === 'telephonic' ? 'Phone' : a.kind === 'home_visit' ? 'Home visit' : a.kind === 'school_visit' ? 'School visit' : a.kind === 'work_visit' ? 'Workplace visit' : null, a.reason].filter(Boolean).join(' · ')}</span>
       </span>
       <span className={`pill pill-${STATUS_TONE[a.status]}`}>{STATUS_LABEL[a.status]}</span>
     </button>

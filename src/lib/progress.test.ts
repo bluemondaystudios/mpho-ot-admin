@@ -15,11 +15,11 @@ describe('buildSeries', () => {
     m({ kind: 'rom', label: 'Knee flexion', side: 'right', value: 90, unit: '°', scale_max: null, measured_on: '2026-11-01' }),
     m({ kind: 'rom', label: 'knee flexion', side: 'right', value: 120, unit: '°', scale_max: null, measured_on: '2026-11-08' }),
     m({ kind: 'rom', label: 'Knee flexion', side: 'left', value: 135, unit: '°', scale_max: null }),
-    m({ kind: 'function', label: 'LEFS', value: 40, scale_max: 80, unit: '/80', plan_id: 'plan2' }),
+    m({ kind: 'function', label: 'Barthel', value: 40, scale_max: 100, unit: '/100', plan_id: 'plan2' }),
   ];
 
   it('groups by measure and side, pain first, then function, then range of motion', () => {
-    expect(buildSeries(data).map((s) => s.title)).toEqual(['Pain', 'LEFS', 'Knee flexion (L)', 'Knee flexion (R)']);
+    expect(buildSeries(data).map((s) => s.title)).toEqual(['Pain', 'Barthel', 'Knee flexion (L)', 'Knee flexion (R)']);
   });
   it('orders points oldest first and ignores the case of the label', () => {
     const s = buildSeries(data);
@@ -27,7 +27,7 @@ describe('buildSeries', () => {
     expect(s[3]!.points.map((p) => p.value)).toEqual([90, 120]);
   });
   it('can show one plan only', () => {
-    expect(buildSeries(data, 'plan2').map((s) => s.title)).toEqual(['LEFS']);
+    expect(buildSeries(data, 'plan2').map((s) => s.title)).toEqual(['Barthel']);
   });
 });
 
@@ -44,10 +44,10 @@ describe('seriesChange', () => {
     expect(seriesChange(rom!)).toMatchObject({ verdict: 'worse', text: '90° → 85°, worse by 5°' });
   });
   it('knows which way each functional scale improves', () => {
-    const [odi] = buildSeries([m({ kind: 'function', label: 'ODI', value: 40, scale_max: 100, unit: '%' }), m({ kind: 'function', label: 'ODI', value: 22, scale_max: 100, unit: '%', measured_on: '2026-11-09' })]);
-    expect(seriesChange(odi!)?.text).toBe('40% → 22%, improved by 18%');
-    const [lefs] = buildSeries([m({ kind: 'function', label: 'LEFS', value: 40, scale_max: 80, unit: '/80' }), m({ kind: 'function', label: 'LEFS', value: 52, scale_max: 80, unit: '/80', measured_on: '2026-11-09' })]);
-    expect(seriesChange(lefs!)?.verdict).toBe('improved');
+    const [dash] = buildSeries([m({ kind: 'function', label: 'QuickDASH', value: 40, scale_max: 100, unit: '/100' }), m({ kind: 'function', label: 'QuickDASH', value: 22, scale_max: 100, unit: '/100', measured_on: '2026-11-09' })]);
+    expect(seriesChange(dash!)?.text).toBe('40/100 → 22/100, improved by 18');
+    const [barthel] = buildSeries([m({ kind: 'function', label: 'Barthel', value: 40, scale_max: 100, unit: '/100' }), m({ kind: 'function', label: 'Barthel', value: 52, scale_max: 100, unit: '/100', measured_on: '2026-11-09' })]);
+    expect(seriesChange(barthel!)?.verdict).toBe('improved');
   });
   it('needs two scores', () => {
     expect(seriesChange(buildSeries([m({})])[0]!)).toBeNull();
@@ -81,19 +81,19 @@ describe('formatting', () => {
 
 describe('scoresFromForm', () => {
   it('collects pain, movements and functional scores, skipping empty rows', () => {
-    const r = scoresFromForm(4, [{ movement: 'Knee flexion', side: 'right', degrees: '92,5' }, { movement: '', side: '', degrees: '' }], [{ scale: 'LEFS', value: '41' }, { scale: 'ODI', value: '' }]);
+    const r = scoresFromForm(4, [{ movement: 'Knee flexion', side: 'right', degrees: '92,5' }, { movement: '', side: '', degrees: '' }], [{ scale: 'Barthel', value: '41' }, { scale: 'QuickDASH', value: '' }]);
     expect(r.error).toBeNull();
     expect(r.measures).toEqual([
       { kind: 'pain', label: 'Pain', side: null, value: 4, scale_max: 10, unit: '/10' },
       { kind: 'rom', label: 'Knee flexion', side: 'right', value: 92.5, scale_max: null, unit: '°' },
-      { kind: 'function', label: 'LEFS', side: null, value: 41, scale_max: 80, unit: '/80' },
+      { kind: 'function', label: 'Barthel', side: null, value: 41, scale_max: 100, unit: '/100' },
     ]);
   });
   it('says what to fix', () => {
     expect(scoresFromForm(null, [], []).error).toBe('Enter at least one score.');
     expect(scoresFromForm(null, [{ movement: '', side: '', degrees: '90' }], []).error).toMatch(/which movement/);
     expect(scoresFromForm(null, [{ movement: 'Hip flexion', side: '', degrees: 'abc' }], []).error).toMatch(/Hip flexion/);
-    expect(scoresFromForm(null, [], [{ scale: 'LEFS', value: '95' }]).error).toBe('LEFS: enter a number from 0 to 80.');
+    expect(scoresFromForm(null, [], [{ scale: 'MoCA', value: '35' }]).error).toBe('MoCA: enter a number from 0 to 30.');
     expect(scoresFromForm(null, [], [{ scale: 'TUG', value: '-1' }]).error).toBe('TUG: enter a number of 0 or more.');
   });
 });

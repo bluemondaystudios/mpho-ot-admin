@@ -7,7 +7,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
     <div className="auth-page">
       <div className="auth-brand">
         <Logo size="lg" />
-        <p className="auth-sub">Physiotherapy · Patient records</p>
+        <p className="auth-sub">Occupational therapy · Patient records</p>
       </div>
       <div className="auth-card card">{children}</div>
     </div>

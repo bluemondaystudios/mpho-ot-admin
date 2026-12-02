@@ -1,16 +1,16 @@
-// Home exercise programmes: the library's body areas, how a dose is written, and a starter list.
+// Home programmes: the library's skill areas, how a dose is written, and a starter list.
 import type { BodyArea, Exercise, ProgrammeItem } from './types';
 
 export const BODY_AREAS: { value: BodyArea; label: string }[] = [
-  { value: 'neck', label: 'Neck' },
-  { value: 'shoulder', label: 'Shoulder' },
-  { value: 'elbow_wrist_hand', label: 'Elbow, wrist & hand' },
-  { value: 'back', label: 'Back' },
-  { value: 'core', label: 'Core' },
-  { value: 'hip', label: 'Hip' },
-  { value: 'knee', label: 'Knee' },
-  { value: 'ankle_foot', label: 'Ankle & foot' },
-  { value: 'balance', label: 'Balance' },
+  { value: 'fine_motor', label: 'Fine motor' },
+  { value: 'handwriting', label: 'Handwriting' },
+  { value: 'visual_motor', label: 'Visual perception' },
+  { value: 'sensory', label: 'Sensory' },
+  { value: 'gross_motor', label: 'Gross motor' },
+  { value: 'hand_upper_limb', label: 'Hand & arm' },
+  { value: 'daily_living', label: 'Daily living' },
+  { value: 'cognition', label: 'Cognition' },
+  { value: 'wellbeing', label: 'Coping & wellbeing' },
   { value: 'general', label: 'General' },
 ];
 
@@ -50,40 +50,40 @@ export function programmeFileName(firstName: string, lastName: string, dateIso: 
 }
 
 export function programmeShareText(firstName: string, practiceName: string): string {
-  return `Hi ${firstName}, here are your home exercises. Do them as shown, and stop and let us know if anything causes sharp or increasing pain. ${practiceName}`;
+  return `Hi ${firstName}, here is your home programme. Do the activities as shown, and let us know if anything is too hard or causes pain. ${practiceName}`;
 }
 
 type Starter = Pick<Exercise, 'name' | 'body_area' | 'instructions' | 'default_sets' | 'default_reps' | 'default_hold_seconds' | 'default_frequency'>;
 const s = (name: string, body_area: BodyArea, instructions: string, sets: number | null, reps: number | null, hold: number | null, freq = 'Once a day'): Starter =>
   ({ name, body_area, instructions, default_sets: sets, default_reps: reps, default_hold_seconds: hold, default_frequency: freq });
 
-/** Common exercises to start the library with. The physio reviews, edits or retires them. */
+/** Common home-programme activities to start the library with. Mpho reviews, rewords or retires them. */
 export const STARTER_EXERCISES: Starter[] = [
-  s('Chin tucks', 'neck', 'Sit tall. Gently draw your chin straight back, as if making a double chin. Keep your eyes level. Relax and repeat.', 2, 10, 5),
-  s('Upper trapezius stretch', 'neck', 'Sit tall and hold the side of the chair with one hand. Tilt your ear towards the other shoulder until you feel a stretch. Do both sides.', 1, 3, 30),
-  s('Neck rotation', 'neck', 'Sit tall. Slowly turn your head to look over one shoulder as far as is comfortable, then the other.', 2, 10, null),
-  s('Pendulum swings', 'shoulder', 'Lean forward with your good hand on a table. Let the sore arm hang and gently swing it in small circles, then forwards and back.', 2, 10, null, 'Twice a day'),
-  s('Scapular squeezes', 'shoulder', 'Sit or stand tall. Squeeze your shoulder blades back and down together without shrugging. Relax and repeat.', 2, 10, 5),
-  s('Wall slides', 'shoulder', 'Stand facing a wall with your forearms on it. Slowly slide your arms up as far as is comfortable, then back down.', 2, 10, null),
-  s('Band external rotation', 'shoulder', 'Elbow bent at your side, a rolled towel under the arm. Hold a band and turn your forearm outwards, keeping the elbow in. Return slowly.', 3, 12, null),
-  s('Wrist flexor stretch', 'elbow_wrist_hand', 'Arm straight in front, palm up. With the other hand gently bend the wrist back until you feel a stretch in the forearm.', 1, 3, 30),
-  s('Pelvic tilts', 'back', 'Lie on your back, knees bent. Gently flatten your lower back into the floor by tightening your tummy. Relax and repeat.', 2, 10, 5),
-  s('Knee to chest stretch', 'back', 'Lie on your back. Bring one knee towards your chest and hold it with both hands. Do both sides.', 1, 3, 30),
-  s('Cat–camel', 'back', 'On hands and knees, slowly arch your back up towards the ceiling, then let it gently sag. Move within comfort.', 2, 10, null),
-  s('Bird dog', 'core', 'On hands and knees, keep your back level. Reach one arm forward and the opposite leg back. Hold, return, swap sides.', 2, 10, 5),
-  s('Dead bug', 'core', 'Lie on your back, arms up, knees bent at 90°. Keep your lower back down and slowly lower opposite arm and leg. Swap sides.', 2, 10, null),
-  s('Plank', 'core', 'On your forearms and toes (or knees), keep a straight line from head to heels. Breathe normally.', 3, null, 20),
-  s('Glute bridge', 'hip', 'Lie on your back, knees bent, feet flat. Squeeze your buttocks and lift your hips until your body is straight. Lower slowly.', 3, 10, null),
-  s('Clamshells', 'hip', 'Lie on your side, knees bent, heels together. Keeping your feet together, lift the top knee. Lower slowly.', 3, 12, null),
-  s('Hip flexor stretch', 'hip', 'Kneel on one knee, the other foot in front. Tuck your pelvis under and gently move forward until you feel a stretch at the front of the hip.', 1, 3, 30),
-  s('Quadriceps sets', 'knee', 'Sit with your leg straight. Tighten the muscle on the front of the thigh, pushing the back of the knee down. Hold, then relax.', 3, 10, 5, 'Twice a day'),
-  s('Straight leg raise', 'knee', 'Lie on your back, other knee bent. Tighten the thigh of the straight leg and lift it to the height of the bent knee. Lower slowly.', 3, 10, null),
-  s('Heel slides', 'knee', 'Lie on your back. Slowly slide your heel towards your buttock to bend the knee, then slide it back out.', 2, 15, null, 'Twice a day'),
-  s('Wall squat', 'knee', 'Back against a wall, feet a step forward. Slide down until your knees are slightly bent, keeping them over your toes. Push back up.', 3, 10, null),
-  s('Step-ups', 'knee', 'Step up onto a low step with one leg, then step down slowly. Hold a rail if you need to.', 3, 10, null),
-  s('Ankle pumps', 'ankle_foot', 'Sitting or lying, point your toes away and then pull them towards you, moving only at the ankle.', 2, 20, null, '3 times a day'),
-  s('Calf raises', 'ankle_foot', 'Hold a counter for balance. Rise up onto your toes, then lower slowly.', 3, 15, null),
-  s('Calf stretch', 'ankle_foot', 'Hands on a wall, one foot back with the heel down and knee straight. Lean forward until you feel a stretch in the calf.', 1, 3, 30),
-  s('Single-leg stand', 'balance', 'Stand near a counter and lift one foot. Keep your balance, touching the counter only if needed. Swap legs.', 1, 3, 30),
+  s('Threading beads', 'fine_motor', 'Thread large beads onto a shoelace or pipe cleaner. Hold the lace in one hand and the bead between thumb and pointer finger. Go smaller as it gets easier.', null, null, null),
+  s('Tong transfer', 'fine_motor', 'Use kitchen tongs or tweezers to move pom-poms, cotton balls or beans from one bowl to another. Keep the tongs in a pencil-like grip.', null, 20, null),
+  s('Clothes pegs on a card', 'fine_motor', 'Squeeze clothes pegs open with thumb and pointer finger and clip them around the edge of a piece of cardboard. Then take them off again.', 2, 10, null),
+  s('Tearing and scrunching paper', 'fine_motor', 'Tear scrap paper into small pieces with the fingertips, then scrunch each piece into a tight ball using one hand only. Use the balls for a picture.', null, null, null),
+  s('Pre-writing shapes on a wall', 'handwriting', 'Tape paper to a wall or use a chalkboard at eye level. Draw lines, circles, crosses and squares, starting at the top. Big movements first, then smaller.', null, null, null),
+  s('Letters in sand or shaving foam', 'handwriting', 'Spread sand, salt or shaving foam on a tray. Write the letters practised this week with the pointer finger, saying how each one starts.', null, 10, null),
+  s('Copying a sentence', 'handwriting', 'Copy a short sentence from a card next to the page. Sit with feet flat, the page slanted, and the helper hand holding the paper. Check spaces between words.', null, 1, null),
+  s('Mazes and dot-to-dots', 'visual_motor', 'Work through a maze or dot-to-dot with a pencil, trying to stay inside the lines. Go slowly; accuracy matters more than speed.', null, null, null),
+  s('Spot the difference', 'visual_motor', 'Look for the differences between two pictures. Point to each one and say what is different.', null, null, null),
+  s('Wall push-ups', 'sensory', 'Stand an arm’s length from a wall, hands flat on it. Bend the elbows to bring the chest towards the wall, then push away. Good before homework or bedtime.', 2, 10, null),
+  s('Animal walks', 'sensory', 'Move across the room as a bear (hands and feet), crab (tummy up) or frog (jumps). Heavy work like this helps the body feel calm and organised.', 3, null, null),
+  s('Deep-pressure squeezes', 'sensory', 'With permission, give firm, slow squeezes to the shoulders, arms and hands, or roll a large ball firmly over the back. Stop if your child dislikes it.', null, 5, null),
+  s('Catch and throw', 'gross_motor', 'Throw and catch a medium ball or bean bag with a partner, starting close together. Move further apart as catching improves. Try one-handed later.', 2, 10, null),
+  s('Lazy-eight drawing', 'gross_motor', 'Draw a large sideways figure eight on a whiteboard or in the air, crossing the middle of the body. Keep the head still and follow the hand with the eyes.', 2, 10, null),
+  s('Single-leg stand', 'gross_motor', 'Stand near a counter or wall and lift one foot. Keep your balance, touching the support only if needed. Swap legs.', 2, 3, 15),
+  s('Tendon gliding', 'hand_upper_limb', 'Start with fingers straight. Move slowly through: hook fist, full fist, table-top, straight fist. Hold each position, then return to straight.', 2, 10, 3, 'Three times a day'),
+  s('Putty squeeze', 'hand_upper_limb', 'Squeeze therapy putty in the palm with all fingers, then roll it into a sausage and pinch along it with thumb and each finger.', 2, 10, null),
+  s('Wrist flexor stretch', 'hand_upper_limb', 'Arm straight in front, palm up. With the other hand gently bend the wrist back until you feel a stretch in the forearm.', 1, 3, 30),
+  s('Finger opposition', 'hand_upper_limb', 'Touch the tip of the thumb to the tip of each finger in turn, making an “O” each time. Then go back the other way.', 2, 10, null),
+  s('Buttons and zips', 'daily_living', 'Practise doing up and undoing buttons, zips and press studs on a jacket on the lap first, then while wearing it. Start with large buttons.', null, 5, null),
+  s('Pacing the day', 'daily_living', 'Plan the day the evening before: mark heavy and light tasks, spread heavy ones out, and plan rest breaks before you feel tired. Sit for tasks where you can.', null, null, null),
+  s('Daily planner routine', 'cognition', 'Each morning, write the day’s appointments and three tasks in a diary or phone. Tick them off as they are done, and check the plan at lunchtime.', null, null, null),
+  s('Visual schedule', 'cognition', 'Use picture cards for the routine (wake up, wash, dress, breakfast, school). Point to each card before the task and turn it over when it is done.', null, null, null),
+  s('Box breathing', 'wellbeing', 'Breathe in for 4 counts, hold for 4, breathe out for 4, hold for 4. Repeat for a few minutes, or whenever you feel tense or anxious.', null, 5, null, 'Twice a day'),
+  s('Progressive muscle relaxation', 'wellbeing', 'Lie or sit comfortably. Tense one muscle group for 5 seconds, then let it go and notice the difference. Move from the feet up to the face.', 1, null, null),
+  s('Grounding: 5-4-3-2-1', 'wellbeing', 'When feeling overwhelmed, name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell and 1 you can taste.', null, 1, null),
   s('Walking', 'general', 'Walk at a comfortable pace on a flat surface. Build up the time gradually.', null, null, null),
 ];

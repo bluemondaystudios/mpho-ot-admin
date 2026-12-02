@@ -1,7 +1,7 @@
--- KN Physio Administrative: initial schema (Supabase / PostgreSQL 16)
+-- Mpho Lefophane OT Administrative: initial schema (Supabase / PostgreSQL 16)
 --
 -- Patient records, clinical notes, documents, billing, medical aid claims, expenses and appointments
--- for Kabelo Nyalungu Physiotherapy.
+-- for Mpho Lefophane Occupational Therapy.
 --
 -- Ground rules enforced here, not only in the app:
 --   * Only active staff, signed in WITH a second factor (MFA, aal2), see or change anything.
@@ -86,14 +86,14 @@ $$;
 
 create table public.practice_settings (
   id                         smallint primary key default 1 check (id = 1),
-  practice_name              text not null default 'Kabelo Nyalungu Physiotherapy',
+  practice_name              text not null default 'Mpho Lefophane Occupational Therapy',
   legal_name                 text,
-  practice_no                text default '1204459',  -- BHF / PCNS practice number ("Pr" on the website), needed on medical aid accounts
+  practice_no                text,  -- BHF / PCNS practice number ("Pr" on the website), needed on medical aid accounts
   registration_no            text,
-  address                    text not null default 'Vita Star Medical Centre, K90 Centre, Cnr North Rand & Rondebult Rd, Jansen Park, Boksburg, 1459',
-  phone                      text not null default '082 310 5343',
+  address                    text not null default 'Intercare, The Tramshed, Cnr Francis Baard & Lilian Ngoyi, Pretoria, 0002',
+  phone                      text not null default '066 134 2941',
   alt_phone                  text default null,
-  email                      text not null default 'kabelonyalungu7@gmail.com',
+  email                      text not null default 'mpholefophane@icloud.com',
   bank_name                  text,
   account_name               text,
   account_no                 text,
@@ -103,10 +103,10 @@ create table public.practice_settings (
   vat_registered             boolean not null default false,
   vat_no                     text,
   vat_rate_bp                int not null default 1500 check (vat_rate_bp between 0 and 10000),  -- basis points: 1500 = 15%
-  file_prefix                text not null default 'KN-',
+  file_prefix                text not null default 'ML-',
   invoice_prefix             text not null default 'INV-',
-  payment_terms_days         int  not null default 7 check (payment_terms_days >= 0),
-  invoice_footer             text default 'Rehabilitation. Real Recovery.',
+  payment_terms_days         int  not null default 30 check (payment_terms_days >= 0),
+  invoice_footer             text default 'Care that meets you.',
   financial_year_start_month smallint not null default 3 check (financial_year_start_month between 1 and 12),
   idle_sign_out_minutes      int not null default 15 check (idle_sign_out_minutes between 5 and 240),
   last_backup_at             timestamptz,
@@ -150,7 +150,7 @@ insert into public.schemes (name) values
 
 create table public.patients (
   id                       uuid primary key default gen_random_uuid(),
-  file_no                  text unique,                -- set by the database: KN-00001, KN-00002, ...
+  file_no                  text unique,                -- set by the database: ML-00001, ML-00002, ...
   first_name               text not null,
   last_name                text not null,
   preferred_name           text,
@@ -226,7 +226,8 @@ create index on public.medical_aid_memberships (patient_id);
 -- Visits (encounters), clinical notes, documents
 -- ---------------------------------------------------------------------------
 
-create type public.encounter_kind as enum ('in_person', 'home_visit', 'virtual', 'telephonic');
+-- Mpho Lefophane OT is a mobile practice: besides the rooms, therapy happens at home, at school and at work.
+create type public.encounter_kind as enum ('in_person', 'home_visit', 'school_visit', 'work_visit', 'virtual', 'telephonic');
 
 create table public.encounters (
   id           uuid primary key default gen_random_uuid(),

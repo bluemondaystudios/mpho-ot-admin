@@ -5,7 +5,7 @@ describe('letters', () => {
   it('greets the referrer by title and surname', () => {
     expect(salutation('Dr A.H. Narotam')).toBe('Dear Dr Narotam');
     expect(salutation('dr. Thandi Mokoena')).toBe('Dear Dr Mokoena');
-    expect(salutation('Sports Clinic Boksburg')).toBe('Dear Sports Clinic Boksburg');
+    expect(salutation('Sports Clinic Pretoria')).toBe('Dear Sports Clinic Pretoria');
     expect(salutation(null)).toBe('Dear Colleague');
   });
   it('writes the outcome rows in words', () => {
@@ -13,7 +13,7 @@ describe('letters', () => {
       .toEqual(['Pain', '7/10 (2 Nov 2026)', '2/10 (30 Nov 2026)', 'Improved by 5']);
     expect(scoreRow({ kind: 'rom', label: 'Knee flexion', side: 'right', unit: '°', first_value: 90, first_on: '2026-11-02', last_value: 125, last_on: '2026-11-30', count: 4 })[3])
       .toBe('Improved by 35°');
-    expect(scoreRow({ kind: 'function', label: 'LEFS', side: null, unit: '/80', first_value: 40, first_on: '2026-11-02', last_value: 40, last_on: '2026-11-02', count: 1 })[3])
+    expect(scoreRow({ kind: 'function', label: 'Barthel', side: null, unit: '/100', first_value: 40, first_on: '2026-11-02', last_value: 40, last_on: '2026-11-02', count: 1 })[3])
       .toBe('Measured once');
   });
   it('summarises the sessions', () => {

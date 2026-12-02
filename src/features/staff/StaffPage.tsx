@@ -16,7 +16,7 @@ function RoleFields({ role, setRole, isAdmin, setIsAdmin, disabled }: { role: St
     <>
       <fieldset className="fieldset" style={{ padding: 0 }} disabled={disabled}>
         <legend className="label">Role</legend>
-        <label className="check"><input type="radio" name="role" checked={role === 'clinician'} onChange={() => setRole('clinician')} /> Clinician (doctor or nurse): sees clinical notes</label>
+        <label className="check"><input type="radio" name="role" checked={role === 'clinician'} onChange={() => setRole('clinician')} /> Clinician (therapist): sees clinical notes</label>
         <label className="check"><input type="radio" name="role" checked={role === 'reception'} onChange={() => setRole('reception')} /> Reception: patients, bookings and billing; no clinical notes</label>
       </fieldset>
       <label className="check"><input type="checkbox" checked={isAdmin} disabled={disabled} onChange={(e) => setIsAdmin(e.target.checked)} /> Admin: can change settings and staff, and read the logs</label>

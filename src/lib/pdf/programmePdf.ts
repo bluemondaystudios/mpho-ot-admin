@@ -18,11 +18,11 @@ export interface ProgrammePdfInput {
 
 type RGB = [number, number, number];
 const INK: RGB = [31, 41, 55];
-const BLUE: RGB = [29, 78, 216];
-const NAVY: RGB = [11, 29, 79];
+const BLUE: RGB = [51, 70, 95];      // navy (main colour)
+const NAVY: RGB = [30, 42, 57];
 const GREY: RGB = [91, 100, 114];
-const LINE: RGB = [229, 231, 235];
-const TINT: RGB = [239, 246, 255];
+const LINE: RGB = [232, 226, 216];
+const TINT: RGB = [251, 245, 234];   // cream
 
 const PAGE_W = 210;
 const PAGE_H = 297;

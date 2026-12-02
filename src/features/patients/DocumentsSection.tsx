@@ -163,7 +163,7 @@ export function DocumentsSection({ patientId }: { patientId: string }) {
           ))}
         </ul>
       ) : null}
-      {!canSeeClinical(staff) ? <p className="muted small">Clinical documents are only shown to the doctor and nurses.</p> : null}
+      {!canSeeClinical(staff) ? <p className="muted small">Clinical documents are only shown to clinicians.</p> : null}
 
       <Sheet open={adding} onClose={() => setAdding(false)} title="Add document">
         {adding ? <UploadForm patientId={patientId} onDone={() => setAdding(false)} /> : null}

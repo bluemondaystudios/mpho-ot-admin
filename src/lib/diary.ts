@@ -88,7 +88,7 @@ export function clashes(candidate: Slotted, others: Slotted[]): Slotted[] {
 
 /** WhatsApp reminder text. */
 export function reminderText(o: { firstName: string; startsAt: string; kind: EncounterKind; practiceName: string }): string {
-  const what = o.kind === 'virtual' ? 'video consultation' : o.kind === 'telephonic' ? 'phone consultation' : o.kind === 'home_visit' ? 'home visit' : 'appointment';
-  const where = o.kind === 'in_person' ? ` at ${o.practiceName}` : ` with ${o.practiceName}`;
+  const what = o.kind === 'virtual' ? 'video consultation' : o.kind === 'telephonic' ? 'phone consultation' : o.kind === 'home_visit' ? 'home visit' : o.kind === 'school_visit' ? 'school visit' : o.kind === 'work_visit' ? 'workplace visit' : 'appointment';
+  const where = o.kind === 'in_person' ? ` at ${o.practiceName}` : ['home_visit', 'school_visit', 'work_visit'].includes(o.kind) ? ` from ${o.practiceName}` : ` with ${o.practiceName}`;
   return `Hi ${o.firstName}, this is a reminder of your ${what}${where} on ${dayLabel(dateOf(o.startsAt))} at ${timeOf(o.startsAt)}. Please reply if you need to change it.`;
 }

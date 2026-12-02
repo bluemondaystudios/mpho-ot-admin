@@ -2,17 +2,17 @@
 import type { InvoiceWithDetails, Membership, Patient, PracticeSettings } from '../types';
 
 export const sampleSettings: PracticeSettings = {
-  id: 1, practice_name: 'Kabelo Nyalungu Physiotherapy', legal_name: null, practice_no: '0123456', registration_no: null,
-  address: 'Vita Star Medical Centre, K90 Centre, Cnr North Rand & Rondebult Rd, Jansen Park, Boksburg, 1459', phone: '082 310 5343', alt_phone: null,
-  email: 'kabelonyalungu7@gmail.com', bank_name: 'Example Bank', account_name: 'Kabelo Nyalungu Physiotherapy', account_no: '0000000000', branch_code: '000000',
-  account_type: 'Cheque', vat_registered: false, vat_no: null, vat_rate_bp: 1500, file_prefix: 'KN-', invoice_prefix: 'INV-', payment_terms_days: 30,
-  invoice_footer: 'Rehabilitation. Real Recovery.', financial_year_start_month: 3, idle_sign_out_minutes: 15, last_backup_at: null,
+  id: 1, practice_name: 'Mpho Lefophane Occupational Therapy', legal_name: null, practice_no: '0123456', registration_no: null,
+  address: 'Intercare, The Tramshed, Cnr Francis Baard & Lilian Ngoyi, Pretoria, 0002', phone: '066 134 2941', alt_phone: null,
+  email: 'mpholefophane@icloud.com', bank_name: 'Example Bank', account_name: 'Mpho Lefophane Occupational Therapy', account_no: '0000000000', branch_code: '000000',
+  account_type: 'Cheque', vat_registered: false, vat_no: null, vat_rate_bp: 1500, file_prefix: 'ML-', invoice_prefix: 'INV-', payment_terms_days: 30,
+  invoice_footer: 'Care that meets you.', financial_year_start_month: 3, idle_sign_out_minutes: 15, last_backup_at: null,
   updated_at: '2026-11-01T00:00:00Z',
 };
 
 export const samplePatient: Patient = {
-  id: 'p1', file_no: 'KN-00001', first_name: 'Thandi', last_name: 'Example', preferred_name: null, id_number: '8001010009082', passport_no: null,
-  date_of_birth: '1980-01-01', sex: 'female', phone: '082 000 0001', alt_phone: null, email: null, address: '1 Example Street, Boksburg',
+  id: 'p1', file_no: 'ML-00001', first_name: 'Thandi', last_name: 'Example', preferred_name: null, id_number: '8001010009082', passport_no: null,
+  date_of_birth: '1980-01-01', sex: 'female', phone: '082 000 0001', alt_phone: null, email: null, address: '1 Example Street, Pretoria',
   language: null, next_of_kin_name: null, next_of_kin_phone: null, next_of_kin_relationship: null, admin_notes: null, referrer_id: null, archived: false,
   created_at: '2026-11-01T00:00:00Z', updated_at: '2026-11-01T00:00:00Z',
 };

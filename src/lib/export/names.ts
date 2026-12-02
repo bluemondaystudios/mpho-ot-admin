@@ -1,14 +1,14 @@
 import { centsToDecimal } from '../money';
 import type { FinancialYear } from '../dates';
 
-/** "KNPhysio-records-2026-27" (folder inside the ZIP, and the ZIP's name without .zip). */
+/** "MphoOT-records-2026-27" (folder inside the ZIP, and the ZIP's name without .zip). */
 export function packName(fy: FinancialYear): string {
-  return `KNPhysio-records-${fy.slug}`;
+  return `MphoOT-records-${fy.slug}`;
 }
 
-/** "KNPhysio-backup-2026-11-30" */
+/** "MphoOT-backup-2026-11-30" */
 export function backupName(todayIso: string): string {
-  return `KNPhysio-backup-${todayIso}`;
+  return `MphoOT-backup-${todayIso}`;
 }
 
 /** receipts/2026-11-26_medical_supplies_1150.00_<expense-id>.jpg */

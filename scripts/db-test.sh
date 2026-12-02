@@ -4,7 +4,7 @@
 # NEVER point this at the real Supabase project: the stub creates fake auth and storage schemas.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-DB="${KNPHYSIO_TEST_DB:-knphysio_test}"
+DB="${MPHO_OT_TEST_DB:-mpho_ot_test}"
 dropdb --if-exists "$DB"
 createdb "$DB"
 psql -d "$DB" -v ON_ERROR_STOP=1 -q -f supabase/tests/supabase_stub.sql

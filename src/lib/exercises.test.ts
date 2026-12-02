@@ -11,7 +11,7 @@ describe('doseText', () => {
 
 describe('library helpers', () => {
   it('searches name, area and instructions', () => {
-    const e = { name: 'Glute bridge', body_area: 'hip' as const, instructions: 'Lift your hips' };
+    const e = { name: 'Glute bridge', body_area: 'hand_upper_limb' as const, instructions: 'Lift your hips' };
     expect(matchesExercise(e, 'bridge')).toBe(true);
     expect(matchesExercise(e, 'HIP lift')).toBe(true);
     expect(matchesExercise(e, 'knee')).toBe(false);

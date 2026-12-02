@@ -10,6 +10,6 @@ describe('expense categories', () => {
     expect(EXPENSE_CATEGORIES.map((c) => c.value).sort()).toEqual(inDb);
   });
   it('have friendly labels', () => {
-    expect(categoryLabel('waste_disposal')).toBe('Medical waste');
+    expect(categoryLabel('waste_disposal')).toBe('Waste disposal');
   });
 });

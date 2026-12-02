@@ -63,7 +63,7 @@ const daysAgo = (n) => {
   return `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`;
 };
 
-/** Earlier sessions, as if Kabelo had been using the app for a few weeks */
+/** Earlier sessions, as if Mpho had been using the app for a few weeks */
 function seedHistory(fake, pid, planId) {
   const dates = [21, 14, 7].map(daysAgo);
   const scores = [[7, 85, 31], [5, 98, 38], [4, 106, 44]];
@@ -74,7 +74,7 @@ function seedHistory(fake, pid, planId) {
     fake.db.outcome_measures.push(
       { ...base, id: crypto.randomUUID(), kind: 'pain', label: 'Pain', value: pain, scale_max: 10, unit: '/10' },
       { ...base, id: crypto.randomUUID(), kind: 'rom', label: 'Knee flexion', side: 'right', value: flex, scale_max: null, unit: '°' },
-      { ...base, id: crypto.randomUUID(), kind: 'function', label: 'LEFS', value: lefs, scale_max: 80, unit: '/80' },
+      { ...base, id: crypto.randomUUID(), kind: 'function', label: 'Barthel', value: lefs, scale_max: 100, unit: '/100' },
     );
   });
 }
@@ -112,7 +112,7 @@ function seedHistory(fake, pid, planId) {
   await page.reload();
   await page.getByText('Session 4 of 10').waitFor();
   check(true, 'earlier visits count towards the plan');
-  check((await page.getByRole('figure').count()) === 3, 'one chart per measure: pain, LEFS, knee flexion');
+  check((await page.getByRole('figure').count()) === 3, 'one chart per measure: pain, Barthel, knee flexion');
 
   // Today's scores; the form starts with last time's movements
   await page.getByRole('button', { name: '+ Add scores' }).click();
@@ -122,18 +122,18 @@ function seedHistory(fake, pid, planId) {
   check((await page.getByLabel('Movement 1', { exact: true }).inputValue()) === 'Knee flexion' && (await page.getByLabel('Side 1', { exact: true }).inputValue()) === 'right', 'last session\'s movement is ready to fill in');
   await page.getByRole('radio', { name: '3', exact: true }).click();
   await page.getByLabel('Degrees 1', { exact: true }).fill('118');
-  await page.getByLabel('Add a functional score').selectOption('LEFS');
-  await page.getByRole('textbox', { name: /^LEFS/ }).fill('95');
+  await page.getByLabel('Add a functional score').selectOption('Barthel');
+  await page.getByRole('textbox', { name: /^Barthel/ }).fill('105');
   await page.getByRole('button', { name: 'Save scores' }).click();
-  await page.getByText('LEFS: enter a number from 0 to 80.').waitFor();
+  await page.getByText('Barthel: enter a number from 0 to 100.').waitFor();
   check(true, 'a score outside its scale is refused with the range');
-  await page.getByRole('textbox', { name: /^LEFS/ }).fill('51');
+  await page.getByRole('textbox', { name: /^Barthel/ }).fill('51');
   await page.screenshot({ path: `${OUT}/p6-phone-02-add-scores.png` });
   await page.getByRole('button', { name: 'Save scores' }).click();
   await page.getByText('7/10 → 3/10, improved by 4').waitFor();
   check(fake.db.outcome_measures.filter((m) => m.measured_on === today).length === 3 && fake.db.outcome_measures.every((m) => m.plan_id), 'three scores saved, linked to the active plan');
   check((await page.getByText('85° → 118°, improved by 33°').count()) === 1, 'range of motion change in degrees');
-  check((await page.getByText('31/80 → 51/80, improved by 20').count()) === 1, 'LEFS change, higher is better');
+  check((await page.getByText('31/100 → 51/100, improved by 20').count()) === 1, 'Barthel change, higher is better');
 
   // Hover / touch shows the value and date
   const svg = page.getByRole('img', { name: /^Pain/ });
@@ -187,13 +187,13 @@ function seedHistory(fake, pid, planId) {
     const base = { patient_id: pid2, plan_id: planId, measured_on: daysAgo(n), side: null, notes: null, recorded_by: 'x', created_at: daysAgo(n) + 'T09:30:00Z' };
     dsk.fake.db.outcome_measures.push(
       { ...base, id: crypto.randomUUID(), kind: 'pain', label: 'Pain', value: pain, scale_max: 10, unit: '/10' },
-      { ...base, id: crypto.randomUUID(), kind: 'function', label: 'ODI', value: odi, scale_max: 100, unit: '%' },
+      { ...base, id: crypto.randomUUID(), kind: 'function', label: 'QuickDASH', value: odi, scale_max: 100, unit: '/100' },
       { ...base, id: crypto.randomUUID(), kind: 'rom', label: 'Lumbar flexion', value: flex, scale_max: null, unit: '°' },
     );
   });
   await dsk.page.getByRole('link', { name: /Open clinical record/ }).click();
-  await dsk.page.getByText('46% → 22%, improved by 24%').waitFor();
-  check(true, 'ODI change shown, lower is better');
+  await dsk.page.getByText('46/100 → 22/100, improved by 24').waitFor();
+  check(true, 'QuickDASH change shown, lower is better');
   await dsk.page.screenshot({ path: `${OUT}/p6-desktop-01-progress.png`, fullPage: true });
   const dside = await dsk.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   check(!dside, 'no sideways scrolling on desktop');

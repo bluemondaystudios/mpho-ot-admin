@@ -3,7 +3,7 @@ import { buildProgrammePdf } from './programmePdf';
 
 const base = {
   patient: { first_name: 'Thabo', last_name: 'Molefe' },
-  practice: { practice_name: 'Kabelo Nyalungu Physiotherapy', phone: '082 310 5343', email: 'k@example.com', address: 'Boksburg' },
+  practice: { practice_name: 'Mpho Lefophane Occupational Therapy', phone: '066 134 2941', email: 'k@example.com', address: 'Pretoria' },
   dateIso: '2026-11-30',
   compress: false,
 };

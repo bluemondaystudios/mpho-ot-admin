@@ -73,7 +73,7 @@ async function noSideScroll(page, where) {
   await page.screenshot({ path: `${OUT}/p1-phone-02-new-patient.png`, fullPage: true });
   await page.getByRole('button', { name: 'Save patient' }).click();
   await page.getByRole('heading', { name: 'Thandiwe (Thandi) Mokoena' }).waitFor();
-  check(await page.getByText(/KN-00001 · \d+ yrs · Female/).isVisible(), 'patient gets file number KN-00001');
+  check(await page.getByText(/ML-00001 · \d+ yrs · Female/).isVisible(), 'patient gets file number ML-00001');
   check(await page.getByText('Cash patient').isVisible(), 'no medical aid shows as a cash patient');
 
   // Medical aid
@@ -163,13 +163,13 @@ async function noSideScroll(page, where) {
   await page.getByText("There's no login for nobody@example.com").waitFor();
   await page.getByLabel('Login email').fill('sister@example.com');
   await page.getByLabel('Name as shown in the app').fill('Sr N. Dube');
-  await page.getByText('Clinician (doctor or nurse)').click();
+  await page.getByText('Clinician (therapist)').click();
   await page.getByRole('button', { name: 'Give access' }).click();
   await page.getByRole('button', { name: /Sr N\. Dube/ }).waitFor();
   check(true, 'admin gives a nurse access by email');
   await page.waitForTimeout(300);
   await page.screenshot({ path: `${OUT}/p1-phone-07-staff.png` });
-  await page.getByRole('button', { name: /Kabelo Nyalungu/ }).click();
+  await page.getByRole('button', { name: /Mpho Lefophane/ }).click();
   check(await page.getByText("You can't change your own access").isVisible(), 'own access is locked in the staff screen');
   await page.keyboard.press('Escape');
 

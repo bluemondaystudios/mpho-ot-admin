@@ -8,12 +8,12 @@ export const LETTER_KIND_LABELS: Record<LetterKind, string> = {
   discharge: 'Discharge report',
 };
 
-/** The sections the physio writes, in the order they're printed */
+/** The sections the therapist writes, in the order they're printed */
 export const LETTER_SECTIONS = [
   { key: 'findings', label: 'Assessment findings', hint: 'What you found at assessment' },
-  { key: 'treatment', label: 'Treatment provided', hint: 'E.g. manual therapy, dry needling, strengthening programme' },
+  { key: 'treatment', label: 'Treatment provided', hint: 'E.g. sensory integration, fine-motor and handwriting work, ADL retraining, home programme' },
   { key: 'progress', label: 'Progress', hint: 'How the patient has responded, in a few sentences' },
-  { key: 'recommendations', label: 'Recommendations', hint: 'Plan from here, home programme, anything you ask of the doctor' },
+  { key: 'recommendations', label: 'Recommendations', hint: 'Plan from here, home programme, school or classroom recommendations, anything you ask of the referrer' },
 ] as const;
 
 /** "Dear Dr Narotam" from "Dr A.H. Narotam"; "Dear Colleague" without a referrer */

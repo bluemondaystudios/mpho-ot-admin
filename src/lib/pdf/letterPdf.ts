@@ -16,10 +16,10 @@ export interface LetterPdfInput {
 
 type RGB = [number, number, number];
 const INK: RGB = [31, 41, 55];
-const BLUE: RGB = [29, 78, 216];
-const NAVY: RGB = [11, 29, 79];
+const BLUE: RGB = [51, 70, 95];      // navy (main colour)
+const NAVY: RGB = [30, 42, 57];
 const GREY: RGB = [91, 100, 114];
-const LINE: RGB = [229, 231, 235];
+const LINE: RGB = [232, 226, 216];
 
 const PAGE_W = 210;
 const PAGE_H = 297;
@@ -108,8 +108,8 @@ export function buildLetterPdf({ kind, letterDate, snapshot: s, logoDataUrl, com
   y += 2;
   const thanks = s.referrer ? `Thank you for referring ${s.patient.first_name}. ` : '';
   para(kind === 'discharge'
-    ? `${thanks}${s.patient.first_name} has now been discharged from physiotherapy. A summary of the treatment and outcome follows.`
-    : `${thanks}Please find below a progress report on ${s.patient.first_name}'s physiotherapy.`);
+    ? `${thanks}${s.patient.first_name} has now been discharged from occupational therapy. A summary of the treatment and outcome follows.`
+    : `${thanks}Please find below a progress report on ${s.patient.first_name}'s occupational therapy.`);
   y += 1;
 
   if (s.plan) {
@@ -131,7 +131,7 @@ export function buildLetterPdf({ kind, letterDate, snapshot: s, logoDataUrl, com
       body: s.scores.map(scoreRow),
       theme: 'plain',
       styles: { font: 'helvetica', fontSize: 9.5, textColor: INK, cellPadding: { top: 1.8, bottom: 1.8, left: 2, right: 2 }, lineColor: LINE, lineWidth: { bottom: 0.2 } },
-      headStyles: { fontStyle: 'bold', textColor: GREY, fillColor: [239, 246, 255] },
+      headStyles: { fontStyle: 'bold', textColor: GREY, fillColor: [251, 245, 234] },
       columnStyles: { 0: { cellWidth: 46 }, 3: { cellWidth: 38 } },
     });
     y = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 4;
@@ -147,7 +147,7 @@ export function buildLetterPdf({ kind, letterDate, snapshot: s, logoDataUrl, com
   para('Kind regards,');
   y += 8;
   para(s.author?.name ?? s.practice.practice_name, { bold: true });
-  para('Physiotherapist');
+  para('Occupational Therapist');
   const reg = [s.author?.hpcsa_no ? `HPCSA ${s.author.hpcsa_no}` : null, s.practice.practice_no ? `Pr. no. ${s.practice.practice_no}` : null].filter(Boolean).join('  ·  ');
   if (reg) para(reg, { color: GREY });
 

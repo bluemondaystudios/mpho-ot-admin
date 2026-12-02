@@ -35,7 +35,7 @@ const schema = z
     vat_registered: z.boolean(),
     vat_no: text(20),
     vat_rate: z.string().trim().refine((v) => /^\d{1,2}(\.\d{1,2})?$/.test(v), 'Enter the VAT rate, e.g. 15').transform((v) => Math.round(Number(v) * 100)),
-    file_prefix: required('Enter a prefix, e.g. KN-', 10),
+    file_prefix: required('Enter a prefix, e.g. ML-', 10),
     invoice_prefix: required('Enter a prefix, e.g. INV-', 10),
     payment_terms_days: whole('Enter a number of days, e.g. 30', 0, 365),
     invoice_footer: text(200),
@@ -142,7 +142,7 @@ export function SettingsPage() {
       <fieldset className="fieldset card" disabled={!canEdit}>
         <legend>Numbering and invoices</legend>
         <div className="row-2">
-          <Field id="s-fprefix" label="File number prefix" error={e.file_prefix?.message} hint={locks.data?.file_prefix_locked ? 'Locked: patients already have file numbers' : `e.g. ${watch('file_prefix') || 'KN-'}00001`}>
+          <Field id="s-fprefix" label="File number prefix" error={e.file_prefix?.message} hint={locks.data?.file_prefix_locked ? 'Locked: patients already have file numbers' : `e.g. ${watch('file_prefix') || 'ML-'}00001`}>
             <input id="s-fprefix" className="input" disabled={locks.data?.file_prefix_locked !== false} {...register('file_prefix')} />
           </Field>
           <Field id="s-iprefix" label="Invoice prefix" error={e.invoice_prefix?.message} hint={locks.data?.invoice_prefix_locked ? 'Locked: invoices have been issued' : `e.g. ${watch('invoice_prefix') || 'INV-'}0001`}>

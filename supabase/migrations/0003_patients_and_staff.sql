@@ -1,4 +1,4 @@
--- KN Physio Administrative, phase 1: patient search, staff management, prefix locks
+-- Mpho Lefophane OT Administrative, phase 1: patient search, staff management, prefix locks
 
 -- ---------------------------------------------------------------------------
 -- Patient search: one lower-case text column covering name, file number, ID/passport and phone digits.

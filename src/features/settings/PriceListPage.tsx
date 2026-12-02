@@ -27,7 +27,7 @@ function ItemForm({ item, onDone }: { item?: BillingItem; onDone: () => void }) 
       if (!description.trim() || cents === null) return;
       if (await attempt(() => save.mutateAsync({ id: item?.id, description: description.trim(), tariff_code: tariff.trim() || null, nappi_code: nappi.trim() || null, unit_price_cents: cents }))) onDone();
     }}>
-      <Field id="pi-desc" label="Description"><input id="pi-desc" className="input" autoFocus={!item} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="e.g. GP consultation" /></Field>
+      <Field id="pi-desc" label="Description"><input id="pi-desc" className="input" autoFocus={!item} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="e.g. OT assessment" /></Field>
       <div className="row-2">
         <Field id="pi-tariff" label="Tariff code" optional><input id="pi-tariff" className="input" value={tariff} onChange={(e) => setTariff(e.target.value)} placeholder="e.g. 0190" /></Field>
         <Field id="pi-price" label="Price" hint="Before VAT, if VAT-registered"><MoneyInput id="pi-price" value={price} onChange={(e) => setPrice(e.target.value)} /></Field>

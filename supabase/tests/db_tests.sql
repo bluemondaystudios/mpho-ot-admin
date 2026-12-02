@@ -2,7 +2,7 @@
 \set QUIET 1
 \pset tuples_only on
 \pset format unaligned
--- KN Physio Administrative: database rule tests. Last line must be: ALL TESTS PASSED
+-- Mpho Lefophane OT Administrative: database rule tests. Last line must be: ALL TESTS PASSED
 
 create function pg_temp.expect_error(q text, pat text) returns void language plpgsql as $f$
 begin
@@ -57,9 +57,9 @@ insert into patients (id, first_name, last_name, id_number, phone) values
   ('a0000000-0000-0000-0000-000000000002', 'Sipho', 'Dlamini', '7502025009088', '082 000 0002');
 select pg_temp.expect_error($q$ insert into patients (first_name, last_name, id_number) values ('Dup', 'Licate', '8001015009087') $q$, 'duplicate key');
 insert into patients (id, first_name, last_name) values ('a0000000-0000-0000-0000-000000000003', 'Lerato', 'Nkosi');
-select pg_temp.ok(array(select file_no from patients order by file_no) = array['KN-00001', 'KN-00002', 'KN-00003'],
-                  'file numbers KN-00001..3, no gap from the failed insert');
-select pg_temp.expect_error($q$ update patients set file_no = 'KN-09999' where id = 'a0000000-0000-0000-0000-000000000001' $q$, 'cannot be changed');
+select pg_temp.ok(array(select file_no from patients order by file_no) = array['ML-00001', 'ML-00002', 'ML-00003'],
+                  'file numbers ML-00001..3, no gap from the failed insert');
+select pg_temp.expect_error($q$ update patients set file_no = 'ML-09999' where id = 'a0000000-0000-0000-0000-000000000001' $q$, 'cannot be changed');
 select pg_temp.expect_error($q$ delete from patients where id = 'a0000000-0000-0000-0000-000000000003' $q$, 'permission denied');
 
 insert into medical_aid_memberships (id, patient_id, scheme_id, plan, member_no, dependant_code)
@@ -249,7 +249,7 @@ select pg_temp.expect_error($q$ select * from counters $q$, 'permission denied')
 select pg_temp.sign_in('00000000-0000-0000-0000-00000000000c');
 select pg_temp.ok((select count(*) from patients where search_text like '%thandi%' and search_text like '%0820000001%') = 1,
                   'search finds a patient by first name and phone digits');
-select pg_temp.ok((select count(*) from patients where search_text like '%kn-00002%') = 1, 'search finds a patient by file number');
+select pg_temp.ok((select count(*) from patients where search_text like '%ml-00002%') = 1, 'search finds a patient by file number');
 update patients set alt_phone = '+27 83 555 1234' where id = 'a0000000-0000-0000-0000-000000000002';
 select pg_temp.ok((select count(*) from patients where search_text like '%083555%') = 1, 'a number saved as +27 83 ... is found by 083 ...');
 select pg_temp.expect_error($q$ select add_staff('sister@example.com', 'Sr Dube', 'clinician') $q$, 'only an admin');
@@ -264,7 +264,7 @@ select pg_temp.ok((select count(*) filter (where email is not null) = 5 and coun
                   'admins see emails; the list marks who you are');
 select pg_temp.ok((select file_prefix_locked and invoice_prefix_locked from prefixes_locked()), 'prefixes report as locked once used');
 select pg_temp.expect_error($q$ update practice_settings set file_prefix = 'VIT-' $q$, 'file number prefix is locked');
-select pg_temp.expect_error($q$ update practice_settings set invoice_prefix = 'KN-INV-' $q$, 'invoice prefix is locked');
+select pg_temp.expect_error($q$ update practice_settings set invoice_prefix = 'ML-INV-' $q$, 'invoice prefix is locked');
 update practice_settings set practice_no = '0123456';
 
 -- ===== Phase 3: billing support =====
@@ -331,7 +331,7 @@ select pg_temp.ok(exists (select 1 from access_log where action = 'export_clinic
 
 -- ===== Phase 5: diary =====
 select pg_temp.sign_in('00000000-0000-0000-0000-00000000000c');
-select pg_temp.ok((select diary_start = '09:00' and diary_end = '18:00' and slot_minutes = 60 from practice_settings), 'diary hours default to 09:00–18:00, one-hour slots (as on the website)');
+select pg_temp.ok((select diary_start = '08:00' and diary_end = '17:00' and slot_minutes = 60 from practice_settings), 'diary hours default to 08:00–17:00, one-hour slots');
 insert into appointments (id, caller_name, caller_phone, starts_at, source) values
   ('40000000-0000-0000-0000-000000000001', 'New caller', '083 000 0001', now() + interval '1 hour', 'whatsapp');
 select pg_temp.expect_error($q$ select check_in_appointment('40000000-0000-0000-0000-000000000001') $q$, 'Register New caller as a patient first');
@@ -434,9 +434,9 @@ select pg_temp.expect_error($q$ select * from home_programmes $q$, 'permission d
 
 select pg_temp.sign_in('00000000-0000-0000-0000-00000000000d');
 insert into exercises (id, name, body_area, instructions, default_sets, default_reps, image_path) values
-  ('b1000000-0000-0000-0000-000000000001', 'Glute bridge', 'hip', 'Lie on your back, knees bent. Lift your hips.', 3, 10, 'b1000000-0000-0000-0000-000000000001.jpg'),
-  ('b1000000-0000-0000-0000-000000000002', 'Wall squat', 'knee', 'Back against the wall, slide down.', 3, null, null);
-select pg_temp.expect_error($q$ insert into exercises (name) values ('  glute BRIDGE') $q$, 'exercises_name_key');
+  ('b1000000-0000-0000-0000-000000000001', 'Threading beads', 'fine_motor', 'Thread large beads onto a shoelace.', 3, 10, 'b1000000-0000-0000-0000-000000000001.jpg'),
+  ('b1000000-0000-0000-0000-000000000002', 'Wall push-ups', 'sensory', 'Push away from the wall.', 3, null, null);
+select pg_temp.expect_error($q$ insert into exercises (name) values ('  threading BEADS') $q$, 'exercises_name_key');
 select pg_temp.expect_error($q$ update exercises set image_path = '../x.jpg' where id = 'b1000000-0000-0000-0000-000000000002' $q$, 'image_path');
 do $$ declare n int; begin
   delete from exercises where id = 'b1000000-0000-0000-0000-000000000002';

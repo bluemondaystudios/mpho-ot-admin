@@ -28,8 +28,10 @@ describe('diary', () => {
     expect(clashes({ ...a }, [a])).toHaveLength(0); // itself
   });
   it('writes a reminder', () => {
-    const t = reminderText({ firstName: 'Thandi', startsAt: localToIso('2026-12-02', '09:15'), kind: 'in_person', practiceName: 'Kabelo Nyalungu Physiotherapy' });
-    expect(t).toBe('Hi Thandi, this is a reminder of your appointment at Kabelo Nyalungu Physiotherapy on Wed 2 Dec 2026 at 09:15. Please reply if you need to change it.');
+    const t = reminderText({ firstName: 'Thandi', startsAt: localToIso('2026-12-02', '09:15'), kind: 'in_person', practiceName: 'Mpho Lefophane Occupational Therapy' });
+    expect(t).toBe('Hi Thandi, this is a reminder of your appointment at Mpho Lefophane Occupational Therapy on Wed 2 Dec 2026 at 09:15. Please reply if you need to change it.');
+    expect(reminderText({ firstName: 'Lerato', startsAt: localToIso('2026-12-02', '10:00'), kind: 'school_visit', practiceName: 'Mpho Lefophane Occupational Therapy' }))
+      .toBe('Hi Lerato, this is a reminder of your school visit from Mpho Lefophane Occupational Therapy on Wed 2 Dec 2026 at 10:00. Please reply if you need to change it.');
     expect(reminderText({ firstName: 'S', startsAt: localToIso('2026-12-02', '09:15'), kind: 'virtual', practiceName: 'V' })).toContain('video consultation with V');
   });
 });

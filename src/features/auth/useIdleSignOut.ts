@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { ACTIVITY_EVENTS, msUntilIdleSignOut } from '../../lib/idle';
 import { signOut } from './signOut';
 
-const KEY = 'knphysio:last-activity';
+const KEY = 'mphoot:last-activity';
 
 /** Signs out after `minutes` without activity, across tabs, so a shared reception PC doesn't stay open. */
 export function useIdleSignOut(minutes: number) {

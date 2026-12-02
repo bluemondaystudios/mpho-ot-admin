@@ -111,7 +111,7 @@ async function book(page, { time, reason, date }) {
   await page.waitForTimeout(400); // let the sheet finish sliding up
   await page.screenshot({ path: `${OUT}/p5-phone-04-appointment.png` });
   const reminder = await page.getByRole('link', { name: 'Send reminder' }).getAttribute('href');
-  check(reminder.startsWith('https://wa.me/27835551234?text=') && decodeURIComponent(reminder).includes('reminder of your appointment at Kabelo Nyalungu Physiotherapy'), 'WhatsApp reminder link with the message');
+  check(reminder.startsWith('https://wa.me/27835551234?text=') && decodeURIComponent(reminder).includes('reminder of your appointment at Mpho Lefophane Occupational Therapy'), 'WhatsApp reminder link with the message');
   await page.getByRole('button', { name: /Arrived: start the visit/ }).click();
   await page.getByRole('heading', { name: 'Diary' }).waitFor();
   check(sipho.status === 'arrived', 'checked in after registering');

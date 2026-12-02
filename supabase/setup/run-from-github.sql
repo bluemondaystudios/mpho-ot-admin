@@ -1,4 +1,4 @@
--- KN Physio Administrative: set up a NEW Supabase database without pasting 1 700 lines (phones can't).
+-- Mpho Lefophane OT Administrative: set up a NEW Supabase database without pasting 1 700 lines (phones can't).
 -- The database downloads supabase/setup/all-migrations.sql from GitHub and runs it, all or nothing.
 -- The link is pinned to one commit, so exactly that reviewed version runs.
 -- Paste this whole snippet into the SQL editor and press Run, once.
@@ -9,7 +9,7 @@ do $$
 declare
   r extensions.http_response;
 begin
-  r := extensions.http_get('https://raw.githubusercontent.com/bluemondaystudios/knphysio-admin/e18bb65cc2fdbc476fdd4f880ca23b09e04bac69/supabase/setup/all-migrations.sql');
+  r := extensions.http_get('https://raw.githubusercontent.com/bluemondaystudios/mpho-ot-admin/COMMIT/supabase/setup/all-migrations.sql');
   if r.status <> 200 or r.content not like '%-- 0007_mfa_switch.sql%' then
     raise exception 'Could not download the setup file (status %). Nothing was changed.', r.status;
   end if;

@@ -1,4 +1,4 @@
--- KN Physio Administrative, phase 2 (physio): home exercise programmes
+-- Mpho Lefophane OT Administrative, phase 2 (physio): home exercise programmes
 --   * exercises: the practice's exercise library (name, body area, instructions, usual dose, optional picture).
 --     Clinicians only. Never deleted: retire one with active = false.
 --   * home_programmes + home_programme_items: a patient's programme. Each item copies the exercise's name,
@@ -11,7 +11,7 @@ create table public.exercises (
   id                   uuid primary key default gen_random_uuid(),
   name                 text not null check (btrim(name) <> '' and length(name) <= 120),
   body_area            text not null default 'general' check (body_area in
-                         ('neck', 'shoulder', 'elbow_wrist_hand', 'back', 'hip', 'knee', 'ankle_foot', 'core', 'balance', 'general')),
+                         ('fine_motor', 'handwriting', 'visual_motor', 'sensory', 'gross_motor', 'hand_upper_limb', 'daily_living', 'cognition', 'wellbeing', 'general')),   -- OT skill areas
   instructions         text not null default '' check (length(instructions) <= 2000),
   default_sets         smallint check (default_sets between 1 and 20),
   default_reps         smallint check (default_reps between 1 and 200),

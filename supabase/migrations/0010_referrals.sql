@@ -1,4 +1,4 @@
--- KN Physio Administrative, phase 3 (physio): referrals and report letters
+-- Mpho Lefophane OT Administrative, phase 3 (physio): referrals and report letters
 --   * referrers: doctors and other practitioners who refer patients (contact details only, no patient data).
 --     Any staff member can add or edit them; never deleted (active = false).
 --   * patients.referrer_id (administrative: reception can record it) and treatment_plans.referrer_id

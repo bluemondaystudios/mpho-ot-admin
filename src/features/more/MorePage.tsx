@@ -82,7 +82,7 @@ export function MorePage() {
         </li>
       </ul>
 
-      <p className="muted small center">KN Physio Administrative v{__APP_VERSION__} · Built by Blue Monday Studios</p>
+      <p className="muted small center">Mpho Lefophane OT Administrative v{__APP_VERSION__} · Built by Blue Monday Studios</p>
     </div>
   );
 }

@@ -52,7 +52,7 @@ export function backupEntries(root: string, data: BackupData, deps: BackupDeps, 
     counts.report_letters = data.restricted.report_letters?.length ?? 0;
   }
   const json = {
-    format: 'knphysio-records-backup', version: 1, generated_at: meta.generatedAt.toISOString(), app_version: meta.appVersion,
+    format: 'mpho-ot-records-backup', version: 1, generated_at: meta.generatedAt.toISOString(), app_version: meta.appVersion,
     includes_clinical: data.restricted.includes_clinical, row_counts: counts,
     tables: {
       ...data.tables,
@@ -83,7 +83,7 @@ export function backupEntries(root: string, data: BackupData, deps: BackupDeps, 
   entries.push({
     path: `${root}/README.txt`,
     data: async () => new TextEncoder().encode([
-      'KN Physio Administrative: full backup',
+      'Mpho Lefophane OT Administrative: full backup',
       `Made: ${meta.generatedAt.toLocaleString('en-ZA', { dateStyle: 'long', timeStyle: 'short' })}`,
       '',
       '  data.json       Every record: settings, staff, patients, medical aid, visits, appointments, invoices',

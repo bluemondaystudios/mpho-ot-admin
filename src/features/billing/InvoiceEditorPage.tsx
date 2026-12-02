@@ -236,7 +236,7 @@ function Editor({ patient, draft, visitFromLink }: { patient: Patient; draft?: I
             </Field>
           ) : null}
           <Field id={`li-desc-${l.key}`} label="Description">
-            <input id={`li-desc-${l.key}`} className="input" value={l.description} onChange={(e) => setLine(l.key, { description: e.target.value })} placeholder="e.g. GP consultation" />
+            <input id={`li-desc-${l.key}`} className="input" value={l.description} onChange={(e) => setLine(l.key, { description: e.target.value })} placeholder="e.g. OT assessment" />
           </Field>
           <div className="row-2">
             <Field id={`li-tariff-${l.key}`} label="Tariff code" optional><input id={`li-tariff-${l.key}`} className="input" value={l.tariff_code} onChange={(e) => setLine(l.key, { tariff_code: e.target.value })} placeholder="e.g. 0190" /></Field>

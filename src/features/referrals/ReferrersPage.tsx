@@ -44,7 +44,7 @@ export function ReferrerForm({ referrer, onDone }: { referrer?: Referrer; onDone
       <div className="row-2">
         <Field id="rf-prof" label="Profession" optional>
           <input id="rf-prof" className="input" list="rf-professions" autoComplete="off" value={v.profession} onChange={set('profession')} />
-          <datalist id="rf-professions">{['GP', 'Orthopaedic surgeon', 'Neurologist', 'Sports physician', 'Biokineticist', 'Chiropractor', 'Specialist physician'].map((p) => <option key={p} value={p} />)}</datalist>
+          <datalist id="rf-professions">{['GP', 'Paediatrician', 'Psychiatrist', 'Psychologist', 'Teacher', 'School psychologist', 'Speech therapist', 'Physiotherapist', 'Neurologist', 'Orthopaedic surgeon', 'Case manager', 'Attorney'].map((p) => <option key={p} value={p} />)}</datalist>
         </Field>
         <Field id="rf-pno" label="Practice no." optional><input id="rf-pno" className="input" inputMode="numeric" autoComplete="off" value={v.practice_no} onChange={set('practice_no')} /></Field>
       </div>
@@ -102,7 +102,7 @@ export function ReferrersPage() {
       </PageHeader>
       {list.isError ? <p className="alert alert-error">{friendlyError(list.error)}</p> : null}
       {list.data && all.length === 0 ? (
-        <EmptyState icon="users" title="No referring practitioners yet">Add the doctors who send patients, e.g. a GP at Vita Star. You can then record who referred each patient, and address report letters to them.</EmptyState>
+        <EmptyState icon="users" title="No referring practitioners yet">Add the people who send clients, e.g. a GP, paediatrician, teacher, school psychologist or case manager. You can then record who referred each patient, and address report letters to them.</EmptyState>
       ) : null}
       {shown.length ? (
         <ul className="list card">

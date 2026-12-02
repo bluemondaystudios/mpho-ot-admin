@@ -1,12 +1,12 @@
--- KN Physio Administrative, phase 5: appointments diary
+-- Mpho Lefophane OT Administrative, phase 5: appointments diary
 --   * Diary hours and slot length in practice_settings
 --   * check_in_appointment(): the patient has arrived. Starts the visit (encounter) and links it to the
 --     booking in one step, so a booking and its visit can't get out of step.
 --   * Bookings keep their history: cancelled or no-show stays on record (no deleting once the day has passed).
 
 alter table public.practice_settings
-  add column diary_start  time not null default '09:00',   -- as on the website: Mon–Sat 09:00–18:00
-  add column diary_end    time not null default '18:00',
+  add column diary_start  time not null default '08:00',   -- practice hours [CONFIRM]: 08:00–17:00, changeable in Settings
+  add column diary_end    time not null default '17:00',
   add column slot_minutes int  not null default 60 check (slot_minutes in (5, 10, 15, 20, 30, 45, 60)),
   add constraint diary_hours check (diary_end > diary_start);
 

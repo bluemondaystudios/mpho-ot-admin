@@ -96,7 +96,7 @@ async function startVisit(page, reason) {
   check(fake.db.clinical_notes.length === 1 && !fake.db.clinical_notes[0].signed_at, 'draft saved, not signed');
   await page.screenshot({ path: `${OUT}/p2-phone-02-note-editor.png` });
   await page.getByRole('button', { name: 'Sign note' }).click();
-  await page.getByText('Signed by Kabelo Nyalungu').waitFor();
+  await page.getByText('Signed by Mpho Lefophane').waitFor();
   check(!!fake.db.clinical_notes[0].signed_at && fake.db.clinical_notes[0].icd10_codes.join() === 'M54.5,M54.4', 'note signed with its codes');
   const noteId = fake.db.clinical_notes[0].id;
   await page.goto(BASE + `#/patients/${pid}/notes/${noteId}`);
@@ -141,10 +141,10 @@ async function startVisit(page, reason) {
   await startVisit(dsk.page, 'Sore throat');
   await dsk.page.goto(BASE + `#/patients/${pid2}/notes/new`);
   await dsk.page.getByLabel('Note', { exact: true }).fill('Sore throat 3 days, no fever. Tonsils inflamed, no exudate.\nPlan: symptomatic treatment, return if worse.');
-  await dsk.page.getByLabel('ICD-10 codes').fill('rotator');
-  await dsk.page.getByRole('button', { name: /M75\.1/ }).click();
+  await dsk.page.getByLabel('ICD-10 codes').fill('carpal');
+  await dsk.page.getByRole('button', { name: /G56\.0/ }).click();
   await dsk.page.getByRole('button', { name: 'Sign note' }).click();
-  await dsk.page.getByText('Signed by Kabelo Nyalungu').waitFor();
+  await dsk.page.getByText('Signed by Mpho Lefophane').waitFor();
   await dsk.page.screenshot({ path: `${OUT}/p2-desktop-01-clinical-record.png` });
   const side = await dsk.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   check(!side, 'no sideways scrolling on desktop');

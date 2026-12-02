@@ -50,7 +50,7 @@ describe('blocks and totals', () => {
   it('lists practice, patient and medical aid details', () => {
     expect(practiceLines(sampleSettings)).toContain('Practice no. 0123456');
     expect(practiceLines({ ...sampleSettings, vat_registered: false, vat_no: '41' })).not.toContain('VAT no. 41');
-    expect(patientLines(samplePatient)).toEqual(expect.arrayContaining(['Thandi Example', 'File no. KN-00001', 'ID 8001010009082']));
+    expect(patientLines(samplePatient)).toEqual(expect.arrayContaining(['Thandi Example', 'File no. ML-00001', 'ID 8001010009082']));
     expect(membershipLines({ ...sampleMembership, is_main_member: false, main_member_name: 'Sipho Example' }, samplePatient)).toContain('Main member: Sipho Example');
   });
   it('works out paid and balance', () => {

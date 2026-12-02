@@ -85,7 +85,7 @@ export function PatientDetail() {
           <Row label="Email" value={p.email} />
           <Row label="Address" value={p.address} />
           <Row label="Language" value={p.language} />
-          <Row label="Next of kin" value={[p.next_of_kin_name, p.next_of_kin_relationship && `(${p.next_of_kin_relationship})`, p.next_of_kin_phone].filter(Boolean).join(' ') || null} />
+          <Row label="Parent / guardian" value={[p.next_of_kin_name, p.next_of_kin_relationship && `(${p.next_of_kin_relationship})`, p.next_of_kin_phone].filter(Boolean).join(' ') || null} />
           <Row label="Referred by" value={(() => { const r = referrers.data?.find((x) => x.id === p.referrer_id); return r ? referrerLabel(r) : null; })()} />
           <Row label="Admin notes" value={p.admin_notes} />
           <Row label="Registered" value={formatDate(p.created_at.slice(0, 10))} />

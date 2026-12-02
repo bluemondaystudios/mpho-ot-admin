@@ -68,7 +68,7 @@ function ExerciseForm({ exercise, existingNames, onDone }: { exercise?: Exercise
       <Field id="ex-name" label="Name">
         <input id="ex-name" className="input" autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} />
       </Field>
-      <Field id="ex-area" label="Body area">
+      <Field id="ex-area" label="Area">
         <select id="ex-area" className="input" value={area} onChange={(e) => setArea(e.target.value as BodyArea)}>
           {BODY_AREAS.map((a) => <option key={a.value} value={a.value}>{a.label}</option>)}
         </select>
@@ -132,7 +132,7 @@ export function ExerciseLibraryPage() {
       {list.isError ? <p className="alert alert-error">Couldn't load the library. {friendlyError(list.error)}</p> : null}
       {list.data && all.length === 0 ? (
         <EmptyState icon="person" title="No exercises yet">
-          Add your own with <strong>Exercise</strong>, or start with {STARTER_EXERCISES.length} common ones (chin tucks, bridges, calf raises…) and edit them to suit how you teach them.
+          Add your own with <strong>Exercise</strong>, or start with {STARTER_EXERCISES.length} common ones (threading beads, wall push-ups, tendon gliding…) and edit them to suit how you teach them.
           <div style={{ marginTop: 12 }}>
             <button type="button" className="btn btn-secondary" disabled={!online || addMany.isPending}
               onClick={() => void attempt(() => addMany.mutateAsync(missingStarters))}>Add the starter list</button>
@@ -144,7 +144,7 @@ export function ExerciseLibraryPage() {
       {all.length > 0 ? (
         <>
           <input className="input search" type="search" placeholder="Search exercises" aria-label="Search exercises" value={query} onChange={(e) => setQuery(e.target.value)} />
-          <div className="chips" role="group" aria-label="Filter by body area">
+          <div className="chips" role="group" aria-label="Filter by area">
             {[{ value: 'all' as const, label: 'All' }, ...BODY_AREAS.filter((a) => all.some((e) => e.body_area === a.value))].map((a) => (
               <button key={a.value} type="button" className={`chip${area === a.value ? ' is-active' : ''}`} aria-pressed={area === a.value} onClick={() => setArea(a.value)}>{a.label}</button>
             ))}

@@ -3,9 +3,9 @@ import { buildLetterPdf } from './letterPdf';
 import type { LetterSnapshot } from '../types';
 
 export const sampleSnapshot = (over: Partial<LetterSnapshot> = {}): LetterSnapshot => ({
-  practice: { practice_name: 'Kabelo Nyalungu Physiotherapy', practice_no: '1204459', address: 'K90 Centre, Boksburg', phone: '082 310 5343', email: 'k@example.com' },
-  author: { name: 'Kabelo Nyalungu', hpcsa_no: 'PT 0123456' },
-  patient: { first_name: 'Thabo', last_name: 'Molefe', file_no: 'KN-00001', date_of_birth: '1990-04-12', id_number: null },
+  practice: { practice_name: 'Mpho Lefophane Occupational Therapy', practice_no: '0123456', address: 'The Tramshed, Pretoria', phone: '066 134 2941', email: 'k@example.com' },
+  author: { name: 'Mpho Lefophane', hpcsa_no: 'PT 0123456' },
+  patient: { first_name: 'Thabo', last_name: 'Molefe', file_no: 'ML-00001', date_of_birth: '1990-04-12', id_number: null },
   referrer: { id: 'r', name: 'Dr A.H. Narotam', profession: 'GP', practice: 'Vitastar Medical Centre', practice_no: null, phone: null, email: 'dr@example.com', address: null },
   plan: { condition: 'Right ACL reconstruction', icd10_codes: ['S83.5'], goals: 'Return to football', planned_sessions: 10, started_on: '2026-10-01', status: 'discharged',
     ended_on: '2026-11-30', outcome_summary: 'Full range, pain-free stairs.', sessions_done: 9, first_visit: '2026-10-01', last_visit: '2026-11-30' },

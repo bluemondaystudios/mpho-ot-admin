@@ -23,7 +23,7 @@ function ProgrammeCard({ programme, patient }: { programme: HomeProgramme; patie
   const [error, setError] = useState<string | null>(null);
   const [sharedAt, setSharedAt] = useState(programme.last_shared_at);
   const active = programme.status === 'active';
-  const practiceName = settings.data?.practice_name ?? 'KN Physio';
+  const practiceName = settings.data?.practice_name ?? 'Mpho Lefophane OT';
   const text = programmeShareText(patient.preferred_name || patient.first_name, practiceName);
 
   async function pdf(): Promise<File> {

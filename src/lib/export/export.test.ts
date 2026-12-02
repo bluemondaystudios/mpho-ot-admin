@@ -21,12 +21,12 @@ describe('export pack', () => {
   it('writes CSVs Excel opens cleanly', () => {
     const inv = invoicesCsv(data);
     expect(inv.startsWith('﻿number,status')).toBe(true);
-    expect(inv).toContain('INV-0002,issued,2026-12-01,2026-12-31,Thandi Example,KN-00001,Discovery Health,615.50,0.00,615.50,450.00,165.50,,INV-0002.pdf');
+    expect(inv).toContain('INV-0002,issued,2026-12-01,2026-12-31,Thandi Example,ML-00001,Discovery Health,615.50,0.00,615.50,450.00,165.50,,INV-0002.pdf');
     expect(inv).toContain('INV-0003,void');
     expect(inv).not.toContain('INV-0000'); // last tax year
     expect(paymentsCsv(data)).toContain('2027-01-10,INV-0002,Thandi Example,Discovery Health,450.00,EFT,Remit 55');
     expect(claimsCsv(data)).toContain('2026-12-02,INV-0002,Thandi Example,Discovery Health,615.50,450.00,Part paid,DH-1,');
-    expect(expensesCsv(data)).toContain('2026-11-26,Treatment supplies,Medical Wholesaler,,Card,1150.00,150.00,2026-11-26_medical_supplies_1150.00_e1.jpg');
+    expect(expensesCsv(data)).toContain('2026-11-26,Therapy materials,Medical Wholesaler,,Card,1150.00,150.00,2026-11-26_medical_supplies_1150.00_e1.jpg');
     expect(summaryCsv(data)).toContain('Received from medical aids,450.00,');
   });
   it('has no diagnosis codes in its CSVs, and says so in the README', () => {
@@ -37,10 +37,10 @@ describe('export pack', () => {
     const { entries } = packEntries(data, { invoicePdf: () => new Uint8Array([1]), receipt: async () => null });
     const paths = entries.map((e) => e.path);
     expect(paths).toEqual([
-      'KNPhysio-records-2026-27/summary.csv', 'KNPhysio-records-2026-27/invoices.csv', 'KNPhysio-records-2026-27/payments.csv',
-      'KNPhysio-records-2026-27/claims.csv', 'KNPhysio-records-2026-27/expenses.csv',
-      'KNPhysio-records-2026-27/invoices/INV-0001.pdf', 'KNPhysio-records-2026-27/invoices/INV-0002.pdf', 'KNPhysio-records-2026-27/invoices/INV-0003.pdf',
-      'KNPhysio-records-2026-27/receipts/2026-11-26_medical_supplies_1150.00_e1.jpg', 'KNPhysio-records-2026-27/README.txt',
+      'MphoOT-records-2026-27/summary.csv', 'MphoOT-records-2026-27/invoices.csv', 'MphoOT-records-2026-27/payments.csv',
+      'MphoOT-records-2026-27/claims.csv', 'MphoOT-records-2026-27/expenses.csv',
+      'MphoOT-records-2026-27/invoices/INV-0001.pdf', 'MphoOT-records-2026-27/invoices/INV-0002.pdf', 'MphoOT-records-2026-27/invoices/INV-0003.pdf',
+      'MphoOT-records-2026-27/receipts/2026-11-26_medical_supplies_1150.00_e1.jpg', 'MphoOT-records-2026-27/README.txt',
     ]);
     // A receipt that can't be downloaded is listed in the README
     const receipt = entries.find((e) => e.path.includes('/receipts/'))!;

@@ -1,8 +1,8 @@
--- KN Physio Administrative, phase 1 (physio): treatment plans and progress
+-- Mpho Lefophane OT Administrative, phase 1 (physio): treatment plans and progress
 --   * treatment_plans: per patient, the condition being treated (with ICD-10), goals, planned sessions, and
 --     status (active, completed, discharged). Sessions done are counted from visits, never typed in.
 --   * outcome_measures: scores per session: pain (0–10 NRS), range of motion (degrees) and functional scores
---     (ODI, NDI, LEFS, PSFS…), charted over time on the clinical record.
+--     (COPM, Barthel, MoCA, QuickDASH…), charted over time on the clinical record.
 --   * Both are clinical: no table grants; read through patient_clinical_record() (logged), written through the
 --     functions below (clinicians only). Every change is in the audit log, flagged clinical.
 
@@ -38,7 +38,7 @@ create table public.outcome_measures (
   label        text not null check (btrim(label) <> '' and length(label) <= 80),   -- 'Pain', 'Knee flexion', 'ODI'…
   side         text check (side in ('left', 'right')),
   value        numeric(6, 1) not null,
-  scale_max    numeric(6, 1) check (scale_max > 0),   -- e.g. 10 for pain, 80 for LEFS, 100 for ODI %
+  scale_max    numeric(6, 1) check (scale_max > 0),   -- e.g. 10 for pain, 30 for MoCA, 100 for Barthel
   unit         text check (length(unit) <= 10),       -- '/10', '°', '%', 's', 'm'
   notes        text,
   recorded_by  uuid not null default auth.uid() references auth.users (id),

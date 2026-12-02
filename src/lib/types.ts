@@ -110,7 +110,7 @@ export interface StaffMember {
   is_me: boolean;
 }
 
-export type EncounterKind = 'in_person' | 'home_visit' | 'virtual' | 'telephonic';
+export type EncounterKind = 'in_person' | 'home_visit' | 'school_visit' | 'work_visit' | 'virtual' | 'telephonic';
 
 export interface Encounter {
   id: string;
@@ -354,7 +354,7 @@ export interface MeasureInput {
   unit: string | null;
 }
 
-export type BodyArea = 'neck' | 'shoulder' | 'elbow_wrist_hand' | 'back' | 'hip' | 'knee' | 'ankle_foot' | 'core' | 'balance' | 'general';
+export type BodyArea = 'fine_motor' | 'handwriting' | 'visual_motor' | 'sensory' | 'gross_motor' | 'hand_upper_limb' | 'daily_living' | 'cognition' | 'wellbeing' | 'general';
 
 export interface Exercise {
   id: string;

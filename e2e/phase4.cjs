@@ -68,7 +68,7 @@ async function download(page, click) {
   await page.getByAltText('Receipt').waitFor();
   await page.getByLabel('Amount', { exact: true }).fill('1150');
   await page.getByLabel('VAT, if shown').fill('150');
-  await page.getByRole('radio', { name: 'Treatment supplies' }).click();
+  await page.getByRole('radio', { name: 'Therapy materials' }).click();
   await page.getByLabel(/Supplier/).fill('Medical Wholesaler');
   await page.screenshot({ path: `${OUT}/p4-phone-02-log-expense.png`, fullPage: true });
   await page.getByRole('button', { name: 'Save expense' }).click();
@@ -128,7 +128,7 @@ async function download(page, click) {
   const pack = await download(page, () => page.getByRole('button', { name: /Export .* pack/ }).click());
   const names = Object.keys(pack.files);
   const root = names[0].split('/')[0];
-  check(/^KNPhysio-records-\d{4}-\d{2}$/.test(root), `export pack ${pack.name}`);
+  check(/^MphoOT-records-\d{4}-\d{2}$/.test(root), `export pack ${pack.name}`);
   for (const f of ['summary.csv', 'invoices.csv', 'payments.csv', 'claims.csv', 'expenses.csv', 'README.txt', 'invoices/INV-0001.pdf']) {
     check(names.includes(`${root}/${f}`), `pack has ${f}`);
   }
@@ -136,7 +136,7 @@ async function download(page, click) {
   const invCsv = strFromU8(pack.files[`${root}/invoices.csv`]);
   const raw = pack.files[`${root}/invoices.csv`];
   check(raw[0] === 0xef && raw[1] === 0xbb && raw[2] === 0xbf && invCsv.includes('INV-0001,issued') && !invCsv.includes('I10'), 'invoices.csv opens in Excel (BOM) and has no diagnosis codes');
-  check(strFromU8(pack.files[`${root}/expenses.csv`]).includes('Treatment supplies,Medical Wholesaler,,Card,1150.00,150.00'), 'expenses.csv lists the expense with VAT');
+  check(strFromU8(pack.files[`${root}/expenses.csv`]).includes('Therapy materials,Medical Wholesaler,,Card,1150.00,150.00'), 'expenses.csv lists the expense with VAT');
   await page.getByText(/Saved .*\.zip/).waitFor();
 
   // Backup with clinical records and documents
@@ -147,7 +147,7 @@ async function download(page, click) {
   const backup = await download(page, () => page.getByRole('button', { name: 'Download everything' }).click());
   const bRoot = Object.keys(backup.files)[0].split('/')[0];
   const data = JSON.parse(strFromU8(backup.files[`${bRoot}/data.json`]));
-  check(data.format === 'knphysio-records-backup' && data.includes_clinical === true && data.tables.clinical_notes.length === 1, 'backup data.json includes the signed clinical notes');
+  check(data.format === 'mpho-ot-records-backup' && data.includes_clinical === true && data.tables.clinical_notes.length === 1, 'backup data.json includes the signed clinical notes');
   check(data.tables.patients.length === 1 && data.tables.expenses.length === 3, 'backup has every patient, and every expense (the deleted one too)');
   check(Object.keys(backup.files).includes(`${bRoot}/invoices/INV-0001.pdf`), 'backup has the invoice PDF');
   check(fake.db.access_log.some((l) => l.action === 'export_clinical'), 'a backup with clinical records is logged');

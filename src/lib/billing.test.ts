@@ -3,7 +3,7 @@ import { accountSplit, claimPaidCents, invoiceFileName, invoiceShareText, matche
 import type { InvoiceBalance } from './types';
 
 const row = (o: Partial<InvoiceBalance> = {}): InvoiceBalance => ({
-  id: 'i', number: 'INV-0003', status: 'issued', patient_id: 'p', patient_name: 'Thandi Mokoena', file_no: 'KN-00012', bill_to: 'patient',
+  id: 'i', number: 'INV-0003', status: 'issued', patient_id: 'p', patient_name: 'Thandi Mokoena', file_no: 'ML-00012', bill_to: 'patient',
   issue_date: '2026-11-01', due_date: '2026-12-01', subtotal_cents: 100, vat_cents: 0, total_cents: 100, paid_cents: 0, scheme_paid_cents: 0,
   balance_cents: 100, is_overdue: false, ...o,
 });
@@ -20,7 +20,7 @@ describe('invoice list filters', () => {
     expect(matchesSearch(row(), '3')).toBe(true);
     expect(matchesSearch(row(), '13')).toBe(false);
     expect(matchesSearch(row(), 'mokoena')).toBe(true);
-    expect(matchesSearch(row(), 'kn-00012')).toBe(true);
+    expect(matchesSearch(row(), 'ml-00012')).toBe(true);
   });
 });
 
@@ -46,8 +46,8 @@ describe('medical aid split', () => {
 describe('sharing', () => {
   it('names the file and writes the message', () => {
     expect(invoiceFileName('INV-0001')).toBe('INV-0001.pdf');
-    expect(invoiceShareText({ firstName: 'Thandi', number: 'INV-0001', amountCents: 52000, practiceName: 'Kabelo Nyalungu Physiotherapy', taxInvoice: false }))
-      .toBe('Hi Thandi, please find invoice INV-0001 for R 520,00 attached. Kind regards, Kabelo Nyalungu Physiotherapy.');
-    expect(invoiceShareText({ firstName: 'Thandi', number: 'INV-0002', amountCents: 59800, practiceName: 'Kabelo Nyalungu Physiotherapy', taxInvoice: true })).toContain('tax invoice INV-0002');
+    expect(invoiceShareText({ firstName: 'Thandi', number: 'INV-0001', amountCents: 52000, practiceName: 'Mpho Lefophane Occupational Therapy', taxInvoice: false }))
+      .toBe('Hi Thandi, please find invoice INV-0001 for R 520,00 attached. Kind regards, Mpho Lefophane Occupational Therapy.');
+    expect(invoiceShareText({ firstName: 'Thandi', number: 'INV-0002', amountCents: 59800, practiceName: 'Mpho Lefophane Occupational Therapy', taxInvoice: true })).toContain('tax invoice INV-0002');
   });
 });
