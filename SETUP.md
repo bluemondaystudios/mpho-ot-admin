@@ -25,7 +25,7 @@ Each step links straight to the right screen. Do them in order; most take a minu
 ## 3. The first two logins
 
 1. [Users](https://supabase.com/dashboard/project/sfgneddqbqaxkupunbwk/auth/users) → **Add user** → **Create new user**, twice: Mpho and you. Use strong passwords and tick "Auto confirm".
-2. Back in the [SQL editor](https://supabase.com/dashboard/project/sfgneddqbqaxkupunbwk/sql/new), paste [`supabase/setup/add-first-staff.sql`](supabase/setup/add-first-staff.sql), put the two emails in, and Run. The last line lists both people.
+2. Back in the [SQL editor](https://supabase.com/dashboard/project/sfgneddqbqaxkupunbwk/sql/new), paste [`supabase/setup/add-first-staff.sql`](supabase/setup/add-first-staff.sql), check the two emails, and Run. The last line lists both people.
 
 Everyone else is added later in the app: **More → Staff → Add** (create their login in Users first).
 
