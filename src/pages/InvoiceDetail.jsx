@@ -228,7 +228,7 @@ export default function InvoiceDetail() {
         {editable && (
           <div className="no-print mb-4 flex flex-wrap gap-2">
             <Select
-              className="w-auto"
+              className="sm:w-72"
               placeholder="+ Add service…"
               value=""
               onChange={(e) => {
@@ -239,7 +239,7 @@ export default function InvoiceDetail() {
             />
             {addable.length > 0 && (
               <Select
-                className="w-auto"
+                className="sm:w-72"
                 placeholder={`+ Add unbilled session (${addable.length})…`}
                 value=""
                 onChange={(e) => {

@@ -63,7 +63,7 @@ export default function Dashboard() {
             </Card>
           )}
 
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Card title="Today" action={<Link to="/schedule" className="text-sm text-coral-600 hover:underline">Schedule →</Link>}>
               <AppointmentList appointments={data.today} clients={clients.map} services={services.map} onSelect={setEditing} empty="Nothing booked today." />
             </Card>

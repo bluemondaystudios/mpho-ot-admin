@@ -184,7 +184,7 @@ function Overview({ c }) {
       </div>
     ));
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <Card title="Contact">
         <dl className="px-5 py-3">
           {rows([['Phone', c.phone], ['Email', c.email], ['Address', c.address], ['ID number', c.id_number], ['Sex', c.sex]])}

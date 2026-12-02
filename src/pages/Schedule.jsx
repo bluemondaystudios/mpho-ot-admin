@@ -53,7 +53,7 @@ export default function Schedule() {
       />
       <ErrorNote error={error} />
 
-      <div className="grid gap-3 lg:grid-cols-7">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-7">
         {days.map((day) => {
           const appts = (data ?? []).filter((a) => isSameDay(new Date(a.starts_at), day));
           return (
