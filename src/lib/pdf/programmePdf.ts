@@ -3,6 +3,7 @@ import { jsPDF } from 'jspdf';
 import { formatDate } from '../dates';
 import { doseText } from '../exercises';
 import type { HomeProgramme, Patient, PracticeSettings } from '../types';
+import { splitPracticeName } from './brand';
 
 export interface ProgrammePdfInput {
   programme: Pick<HomeProgramme, 'title' | 'notes' | 'items'>;
@@ -21,6 +22,7 @@ const INK: RGB = [31, 41, 55];
 const BLUE: RGB = [51, 70, 95];      // navy (main colour)
 const NAVY: RGB = [30, 42, 57];
 const GREY: RGB = [91, 100, 114];
+const CORAL: RGB = [226, 138, 82]; // coral on the navy band
 const LINE: RGB = [232, 226, 216];
 const TINT: RGB = [251, 245, 234];   // cream
 
@@ -46,11 +48,18 @@ export function buildProgrammePdf({ programme, patient, practice, dateIso, image
   const hx = logoDataUrl ? M + 24 : M;
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
+  const brand = splitPracticeName(practice.practice_name);
   doc.setFontSize(15);
-  doc.text(practice.practice_name, hx, 14);
+  doc.text(brand.name, hx, brand.sub ? 12.5 : 14);
+  if (brand.sub) {
+    doc.setFontSize(7.5);
+    doc.setTextColor(...CORAL);
+    doc.text(brand.sub.toUpperCase(), hx, 17, { charSpace: 0.7 });
+    doc.setTextColor(255, 255, 255);
+  }
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
-  doc.text('Home exercise programme', hx, 21);
+  doc.text('Home exercise programme', hx, brand.sub ? 23.5 : 21);
 
   let y = 42;
   doc.setTextColor(...INK);
