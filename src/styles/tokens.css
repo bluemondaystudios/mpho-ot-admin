@@ -1,0 +1,36 @@
+:root {
+  /* Brand (from mpholefophaneot.co.za: slate navy, warm coral and teal on cream) */
+  --navy: #33465f;          /* main action: the website's navy, white text has ample contrast */
+  --navy-deep: #1e2a39;     /* top bar and sign-in */
+  --gold: #e28a52;          /* coral accent (works on navy and on cream) */
+  --gold-light: #fbe6d9;
+  --teal: #437d6a;
+  --paper: #fffdf9;
+  --white: #ffffff;
+  --ink: #292524;
+  --grey: #5f6b78;
+  --line: #e8e2d8;
+  --radius: 12px;
+
+  /* App roles: navy marks the main action, coral is the accent */
+  --primary: var(--navy);
+  --primary-dark: var(--navy-deep);
+  --primary-light: #44597a;
+  --tint: #f4f6f8;        /* soft navy wash for active rows and icons */
+  --tint-line: #cad3e0;
+  --text: var(--ink);
+  --ok: #2f7a3a;
+  --amber: #b7791f;
+  --red: #c53030;
+  --focus: #e28a52;
+  /* As on the website: DM Sans for text, Playfair Display for headings */
+  --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --topbar-h: 60px;
+  --bottomnav-h: 64px;
+  --rail-w: 232px;
+  --tap: 48px;
+  --shadow: 0 1px 2px rgb(7 18 50 / 0.06), 0 2px 8px rgb(7 18 50 / 0.05);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
