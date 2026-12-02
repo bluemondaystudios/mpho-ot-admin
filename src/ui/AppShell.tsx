@@ -56,8 +56,8 @@ export function AppShell() {
         <Logo />
         {staff ? (
           <span className="topbar-user">
-            {staff.display_name}
-            <span className="block small">{roleLabel(staff)}</span>
+            <span className="topbar-name">{staff.display_name}</span>
+            <span className="topbar-role">{roleLabel(staff)}</span>
           </span>
         ) : null}
       </header>
