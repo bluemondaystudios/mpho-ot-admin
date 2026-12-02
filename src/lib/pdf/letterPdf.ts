@@ -5,6 +5,7 @@ import { autoTable } from 'jspdf-autotable';
 import { formatDate } from '../dates';
 import { LETTER_KIND_LABELS, salutation, scoreRow, sessionsLine } from '../letters';
 import type { LetterKind, LetterSnapshot } from '../types';
+import { splitPracticeName } from './brand';
 
 export interface LetterPdfInput {
   kind: LetterKind;
@@ -19,6 +20,7 @@ const INK: RGB = [31, 41, 55];
 const BLUE: RGB = [51, 70, 95];      // navy (main colour)
 const NAVY: RGB = [30, 42, 57];
 const GREY: RGB = [91, 100, 114];
+const GOLD: RGB = [208, 111, 58];  // coral accent
 const LINE: RGB = [232, 226, 216];
 
 const PAGE_W = 210;
@@ -37,17 +39,24 @@ export function buildLetterPdf({ kind, letterDate, snapshot: s, logoDataUrl, com
   let y = 18;
   if (logoDataUrl) doc.addImage(logoDataUrl, 'PNG', M, 10, 18, 18);
   const hx = logoDataUrl ? M + 22 : M;
+  const brand = splitPracticeName(s.practice.practice_name);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(14);
+  doc.setFontSize(15);
   doc.setTextColor(...NAVY);
-  doc.text(s.practice.practice_name, hx, y);
+  doc.text(brand.name, hx, y);
+  if (brand.sub) {
+    y += 4.6;
+    doc.setFontSize(8);
+    doc.setTextColor(...GOLD);
+    doc.text(brand.sub.toUpperCase(), hx, y, { charSpace: 0.7 });
+  }
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.setTextColor(...GREY);
   const head = [s.practice.practice_no ? `Practice no. ${s.practice.practice_no}` : null, s.practice.phone, s.practice.email].filter(Boolean).join('  ·  ');
   doc.text(head, hx, y + 5);
   if (s.practice.address) doc.text(doc.splitTextToSize(s.practice.address.replace(/\n/g, ', '), W - (hx - M)) as string[], hx, y + 9.5);
-  y = 34;
+  y = brand.sub ? 38 : 34;
   doc.setDrawColor(...BLUE);
   doc.setLineWidth(0.6);
   doc.line(M, y, PAGE_W - M, y);

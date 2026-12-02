@@ -8,6 +8,7 @@ import type { InvoiceWithDetails, Membership, Patient, PracticeSettings } from '
 import { formatZAR, plainSpaces } from '../money';
 import { formatDate } from '../dates';
 import { formatQuantity, formatRate, sumCents } from '../invoiceMath';
+import { splitPracticeName } from './brand';
 
 export interface InvoicePdfInput {
   invoice: InvoiceWithDetails;
@@ -111,8 +112,18 @@ export function buildInvoicePdf({ invoice, logoDataUrl, compress = true, hideDia
   let y = M;
   if (logoDataUrl) doc.addImage(logoDataUrl, 'PNG', M, y - 2, 22, 22);
   const textX = logoDataUrl ? M + 26 : M;
-  doc.setFont('helvetica', 'bold').setFontSize(18).setTextColor(...NAVY).text(plainSpaces(seller.practice_name), textX, y + 8);
-  if (seller.practice_no) doc.setFont('helvetica', 'normal').setFontSize(9).setTextColor(...GOLD).text(`PRACTICE NO. ${seller.practice_no}`, textX, y + 14, { charSpace: 0.3 });
+  // Name on top, the profession beneath it, kept clear of the INVOICE title on the right
+  const brand = splitPracticeName(seller.practice_name);
+  const nameW = PAGE_W - M - 62 - textX;
+  doc.setFont('helvetica', 'bold').setFontSize(20).setTextColor(...NAVY);
+  const nameLines = (doc.splitTextToSize(plainSpaces(brand.name), nameW) as string[]).slice(0, 2);
+  doc.text(nameLines, textX, y + 6.5, { lineHeightFactor: 1.1 });
+  let by = y + 6.5 + (nameLines.length - 1) * 7.8;
+  if (brand.sub) {
+    by += 6;
+    doc.setFont('helvetica', 'bold').setFontSize(9.5).setTextColor(...GOLD).text(plainSpaces(brand.sub).toUpperCase(), textX, by, { charSpace: 0.9 });
+  }
+  if (seller.practice_no) doc.setFont('helvetica', 'normal').setFontSize(9).setTextColor(...GREY).text(`PRACTICE NO. ${seller.practice_no}`, textX, by + 5.5, { charSpace: 0.3 });
 
   doc.setFont('helvetica', 'bold').setFontSize(tax ? 22 : 26).setTextColor(...NAVY).text(title, PAGE_W - M, y + 9, { align: 'right' });
   doc.setFont('helvetica', 'normal').setFontSize(10);
