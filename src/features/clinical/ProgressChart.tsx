@@ -3,7 +3,7 @@ import { formatDate } from '../../lib/dates';
 import { formatScore, seriesChange, yDomain, type Series } from '../../lib/progress';
 
 const H = 168;
-const PAD = { top: 14, right: 44, bottom: 26, left: 34 };
+const PAD = { top: 14, bottom: 26, left: 34 };
 const DAY = 86_400_000;
 
 function useWidth<T extends HTMLElement>() {
@@ -29,7 +29,10 @@ export function ProgressChart({ series }: { series: Series }) {
   const t0 = Math.min(...t);
   const t1 = Math.max(...t);
   const span = Math.max(t1 - t0, DAY);
-  const plotW = width - PAD.left - PAD.right;
+  const lastLabel = formatScore(pts[pts.length - 1]!.value, series.unit);
+  // Room on the right for the latest value's label (about 7px a character at 12px bold)
+  const padRight = Math.max(44, lastLabel.length * 7.2 + 16);
+  const plotW = width - PAD.left - padRight;
   const plotH = H - PAD.top - PAD.bottom;
   const x = (ms: number) => PAD.left + (pts.length === 1 ? plotW / 2 : ((ms - t0) / span) * plotW);
   const y = (v: number) => PAD.top + plotH - ((v - dom.min) / (dom.max - dom.min || 1)) * plotH;
@@ -68,7 +71,7 @@ export function ProgressChart({ series }: { series: Series }) {
         >
           {dom.ticks.map((v) => (
             <g key={v}>
-              <line x1={PAD.left} x2={width - PAD.right} y1={y(v)} y2={y(v)} className="chart-grid" />
+              <line x1={PAD.left} x2={width - padRight} y1={y(v)} y2={y(v)} className="chart-grid" />
               <text x={PAD.left - 6} y={y(v)} className="chart-axis" textAnchor="end" dominantBaseline="middle">{v}</text>
             </g>
           ))}
@@ -81,7 +84,7 @@ export function ProgressChart({ series }: { series: Series }) {
           {xy.map((c, i) => (
             <circle key={c.p.id} cx={c.x} cy={c.y} r={hover === i ? 6 : 4.5} className="chart-dot" />
           ))}
-          <text x={last.x + 9} y={last.y} className="chart-value" dominantBaseline="middle">{formatScore(last.p.value, series.unit)}</text>
+          <text x={last.x + 9} y={last.y} className="chart-value" dominantBaseline="middle">{lastLabel}</text>
         </svg>
         {h ? (
           <div className="chart-tip" style={{ left: Math.min(Math.max(h.x, 70), width - 70), top: Math.max(h.y - 12, 0) }} role="status">
