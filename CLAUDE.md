@@ -119,7 +119,7 @@ Work on a feature branch; open a PR and merge only when the developer asks. Befo
 
 1. Practice number (BHF/PCNS), HPCSA number, and bank details for invoices.
 2. File and invoice prefixes, payment terms, and working hours for the diary.
-3. Which OT tariff codes and fees are used most (for the price list), and how claims go to medical aids from medical aids today.
+3. Which OT tariff codes and fees are used most (for the price list), and how claims go to medical aids today.
 4. Which assessments and outcome measures Mpho uses (e.g. Beery VMI, Sensory Profile, COPM), and the wording of the home-programme activities.
 5. Existing records to import (paper, spreadsheets)?
 6. A higher-resolution logo (the website's is 1182×922 JPEG).
