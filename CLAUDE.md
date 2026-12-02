@@ -34,7 +34,7 @@ Custom software paid for **once**, with no software subscription, and **no third
 | Repo | `bluemondaystudios/mpho-ot-admin` (public: code only) | No patient data or secrets ever go in Git |
 | Address | `admin.mpholefophaneot.co.za` (custom domain set in GitHub Pages, DNS check passed) | Separate origin from the public site |
 | Hosting | GitHub Pages via Actions (Pages source must be **GitHub Actions**) | Free |
-| Backend | A new Supabase project in the practice's name, free plan to start, Pro once relied on. Project ref **[CONFIRM]** | As KN Physio: on free, the in-app Backup is the only copy |
+| Backend | A new Supabase project in the practice's name, free plan to start, Pro once relied on. Project `sfgneddqbqaxkupunbwk` | As KN Physio: on free, the in-app Backup is the only copy |
 | Users | Staff allowlist with role `clinician`/`reception` and an admin flag; sign-ups off | Same model as the other practices |
 | Visit types | At the practice, **home visit**, **school visit**, **workplace visit**, video call, phone call (`encounter_kind` gained `school_visit` and `work_visit` in `0001_init.sql`). Default: at the practice | Mobile OT is core to the service |
 | Sign-in | Email + password; authenticator code is the in-app switch (`require_mfa`), off to start | Turn it on once real records are in |
@@ -117,7 +117,7 @@ Work on a feature branch; open a PR and merge only when the developer asks. Befo
 
 ## 11. Open questions for the practice
 
-1. Supabase project (ref) and Mpho's login email.
+1. Mpho's login email.
 2. Practice number (BHF/PCNS), HPCSA number, and bank details for invoices.
 3. File and invoice prefixes, payment terms, and working hours for the diary.
 4. Which OT tariff codes and fees are used most (for the price list), and how claims go to medical aids from medical aids today.
